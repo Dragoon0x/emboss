@@ -1,0 +1,26 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+
+/**
+ * Demo id → lazily loaded component. Every demo is its own chunk, so the
+ * docs and gallery pay only for what scrolls into view. Ids are
+ * `<slug>/<demoId>` and are cross-checked against the manifest by CI.
+ */
+export const demoComponents: Record<string, ComponentType> = {
+  "button/hero": dynamic(() => import("./button/hero")),
+  "button/sizes": dynamic(() => import("./button/sizes")),
+  "button/with-icon": dynamic(() => import("./button/with-icon")),
+  "button/as-link": dynamic(() => import("./button/as-link")),
+  "kbd/hero": dynamic(() => import("./kbd/hero")),
+  "card/hero": dynamic(() => import("./card/hero")),
+  "card/well": dynamic(() => import("./card/well")),
+  "input/hero": dynamic(() => import("./input/hero")),
+  "input/invalid": dynamic(() => import("./input/invalid")),
+  "input/disabled": dynamic(() => import("./input/disabled")),
+  "switch/hero": dynamic(() => import("./switch/hero")),
+  "switch/labelled": dynamic(() => import("./switch/labelled")),
+  "switch/disabled": dynamic(() => import("./switch/disabled")),
+  "tabs/hero": dynamic(() => import("./tabs/hero")),
+};

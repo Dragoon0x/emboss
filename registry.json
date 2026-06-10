@@ -241,7 +241,7 @@
       "name": "springs",
       "type": "registry:lib",
       "title": "Springs",
-      "description": "Named spring presets — press, release, settle, float, and detent — shared by every animated Emboss component so motion stays physically consistent.",
+      "description": "Named spring presets \u2014 press, release, settle, float, and detent \u2014 shared by every animated Emboss component so motion stays physically consistent.",
       "dependencies": [],
       "files": [
         {
@@ -365,6 +365,24 @@
       "files": [
         {
           "path": "registry/emboss/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Layered panels switched by a recessed rail of triggers. The active tab rises out of the rail like a key sitting proud in a milled slot; full arrow-key navigation comes from the underlying primitive.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]

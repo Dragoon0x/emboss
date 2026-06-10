@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
-import { Providers } from "@/components/site/providers";
+import Script from "next/script";
+import { SiteFooter } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,10 +26,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Restores persisted theme overrides before first paint. Only whitelisted
- * custom properties with strictly numeric values are ever applied.
+ * Runs before first paint: applies the stored or system color scheme, then
+ * restores persisted theme overrides. Only whitelisted custom properties
+ * with strictly numeric values are ever applied.
  */
-const restoreOverrides = `(function(){try{var allowed=["--light-x","--light-y","--depth","--accent-h","--radius-scale"];var raw=localStorage.getItem("emboss-overrides");if(!raw)return;var data=JSON.parse(raw);if(!data||typeof data!=="object")return;var root=document.documentElement;for(var i=0;i<allowed.length;i++){var key=allowed[i];var value=data[key];if(typeof value==="number"&&isFinite(value)){root.style.setProperty(key,String(value));}}}catch(e){}})();`;
+const restoreOverrides = `(function(){try{var scheme=localStorage.getItem("emboss-scheme");var dark=scheme==="dark"||(scheme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);var allowed=["--light-x","--light-y","--depth","--accent-h","--radius-scale"];var raw=localStorage.getItem("emboss-overrides");if(!raw)return;var data=JSON.parse(raw);if(!data||typeof data!=="object")return;var root=document.documentElement;for(var i=0;i<allowed.length;i++){var key=allowed[i];var value=data[key];if(typeof value==="number"&&isFinite(value)){root.style.setProperty(key,String(value));}}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -36,9 +39,23 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${sans.variable} ${mono.variable} font-sans`}>
-        <script dangerouslySetInnerHTML={{ __html: restoreOverrides }} />
-        <Providers>{children}</Providers>
+      <body
+        className={`${sans.variable} ${mono.variable} flex min-h-svh flex-col font-sans`}
+      >
+        <Script
+          id="emboss-restore-overrides"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: restoreOverrides }}
+        />
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-md bg-surface-2 px-4 py-2 text-sm font-medium text-ink shadow-float-1 focus-ring focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

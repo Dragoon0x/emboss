@@ -19,7 +19,7 @@
     "dev": "next dev",
     "registry:build": "shadcn build",
     "build": "pnpm registry:build && next build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -32,7 +32,8 @@
     "validate:registry": "tsx scripts/validate-registry.ts",
     "validate:registry:smoke": "tsx scripts/validate-registry.ts --smoke",
     "knip": "knip",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm build && pnpm validate:registry:smoke"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm validate:content && pnpm build && pnpm validate:registry:smoke",
+    "validate:content": "tsx scripts/validate-content.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.5.0",
@@ -41,7 +42,6 @@
     "lucide-react": "1.17.0",
     "motion": "12.40.0",
     "next": "16.2.9",
-    "next-themes": "0.4.6",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "tailwind-merge": "3.6.0"
@@ -68,6 +68,7 @@
     "prettier": "3.8.4",
     "prettier-plugin-tailwindcss": "0.8.0",
     "shadcn": "4.11.0",
+    "shiki": "4.2.0",
     "tailwindcss": "4.3.0",
     "tsx": "4.22.4",
     "typescript": "~5.9.3",

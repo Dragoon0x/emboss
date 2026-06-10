@@ -413,3 +413,14 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dual-theme code highlighting: colors flip with the .dark class. */
+.shiki {
+  background-color: transparent !important;
+}
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
