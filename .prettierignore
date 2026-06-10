@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+public/r
+public/llms.txt
+public/llms-full.txt
+public/docs-md
+pnpm-lock.yaml
+next-env.d.ts

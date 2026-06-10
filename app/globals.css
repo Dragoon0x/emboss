@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+/* @emboss-tokens:start */
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant pressed (&[data-pressed]);
+
+:root {
+  /*
+   * The light source. Two unit-vector components describe where light
+   * comes from (screen y points down, so the default is up-and-left).
+   * Every shadow and highlight below derives from these via calc(),
+   * so writing two numbers re-lights the entire interface.
+   */
+  --light-x: -0.45;
+  --light-y: -0.89;
+  --light-strength: 1;
+  --depth: 1;
+  --away-x: calc(var(--light-x) * -1);
+  --away-y: calc(var(--light-y) * -1);
+
+  /* Scale factors exposed to theming */
+  --radius-scale: 1;
+  --accent-h: 35;
+
+  /* Material — light mode */
+  --edge-line: oklch(0.8 0.008 250);
+  --edge-strong: oklch(0.585 0.012 250);
+  --edge-hi: oklch(1 0 0 / calc(0.9 * var(--light-strength)));
+  --edge-lo: oklch(0.25 0.012 250 / calc(0.1 * var(--light-strength)));
+  --umbra: oklch(0.22 0.012 250 / calc(0.24 * var(--light-strength)));
+  --penumbra: oklch(0.22 0.012 250 / calc(0.12 * var(--light-strength)));
+  --well-shade: oklch(0.2 0.012 250 / calc(0.22 * var(--light-strength)));
+  --well-glint: oklch(1 0 0 / calc(0.7 * var(--light-strength)));
+  --lip: oklch(1 0 0 / calc(0.55 * var(--light-strength)));
+
+  /* Surfaces — higher elevation is closer to the light, so lighter */
+  --surface-0: oklch(0.955 0.004 250);
+  --surface-1: oklch(0.975 0.004 250);
+  --surface-2: oklch(0.99 0.003 250);
+  --surface-3: oklch(1 0 0);
+  --well-bg: oklch(0.93 0.005 250);
+  --well-deep-bg: oklch(0.905 0.006 250);
+
+  /* Ink */
+  --ink: oklch(0.21 0.015 255);
+  --ink-muted: oklch(0.45 0.02 255);
+  --ink-faint: oklch(0.49 0.02 255);
+  --ink-inverse: oklch(0.97 0.005 250);
+
+  /* Accent — hue is tunable; lightness is locked by contrast tests */
+  --accent: oklch(0.52 0.17 var(--accent-h));
+  --accent-deep: oklch(0.46 0.17 var(--accent-h));
+  --accent-fg: oklch(0.985 0.005 var(--accent-h));
+  --accent-surface: oklch(0.94 0.04 var(--accent-h));
+
+  /* Semantic states */
+  --positive: oklch(0.5 0.13 152);
+  --positive-fg: oklch(0.985 0.01 152);
+  --positive-surface: oklch(0.95 0.035 152);
+  --warning: oklch(0.78 0.14 80);
+  --warning-fg: oklch(0.25 0.06 80);
+  --warning-surface: oklch(0.96 0.05 90);
+  --danger: oklch(0.48 0.17 27);
+  --danger-fg: oklch(0.985 0.01 27);
+  --danger-surface: oklch(0.95 0.03 27);
+  --info: oklch(0.5 0.12 252);
+  --info-fg: oklch(0.985 0.01 252);
+  --info-surface: oklch(0.95 0.03 252);
+
+  --focus: oklch(0.55 0.16 225);
+
+  /* Control sizing */
+  --control-sm: 2rem;
+  --control-md: 2.25rem;
+  --control-lg: 2.75rem;
+}
+
+.dark {
+  /* Material — dark mode: depth reads through highlights, not shadows */
+  --edge-line: oklch(0.34 0.01 250);
+  --edge-strong: oklch(0.58 0.014 250);
+  --edge-hi: oklch(1 0 0 / calc(0.14 * var(--light-strength)));
+  --edge-lo: oklch(0 0 0 / calc(0.5 * var(--light-strength)));
+  --umbra: oklch(0 0 0 / calc(0.6 * var(--light-strength)));
+  --penumbra: oklch(0 0 0 / calc(0.35 * var(--light-strength)));
+  --well-shade: oklch(0 0 0 / calc(0.55 * var(--light-strength)));
+  --well-glint: oklch(1 0 0 / calc(0.1 * var(--light-strength)));
+  --lip: oklch(1 0 0 / calc(0.08 * var(--light-strength)));
+
+  --surface-0: oklch(0.205 0.01 250);
+  --surface-1: oklch(0.24 0.011 250);
+  --surface-2: oklch(0.275 0.012 250);
+  --surface-3: oklch(0.31 0.012 250);
+  --well-bg: oklch(0.17 0.01 250);
+  --well-deep-bg: oklch(0.15 0.01 250);
+
+  --ink: oklch(0.93 0.008 255);
+  --ink-muted: oklch(0.74 0.012 255);
+  --ink-faint: oklch(0.69 0.015 255);
+  --ink-inverse: oklch(0.21 0.015 255);
+
+  --accent-surface: oklch(0.3 0.06 var(--accent-h));
+  --positive-surface: oklch(0.3 0.05 152);
+  --warning-surface: oklch(0.3 0.05 90);
+  --danger-surface: oklch(0.3 0.05 27);
+  --info-surface: oklch(0.3 0.05 252);
+
+  --focus: oklch(0.75 0.13 220);
+}
+
+@theme inline {
+  /* Color utilities */
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-well: var(--well-bg);
+  --color-well-deep: var(--well-deep-bg);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-surface: var(--accent-surface);
+  --color-positive: var(--positive);
+  --color-positive-fg: var(--positive-fg);
+  --color-positive-surface: var(--positive-surface);
+  --color-warning: var(--warning);
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-surface: var(--warning-surface);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-surface: var(--danger-surface);
+  --color-info: var(--info);
+  --color-info-fg: var(--info-fg);
+  --color-info-surface: var(--info-surface);
+  --color-focus: var(--focus);
+  --color-edge-line: var(--edge-line);
+  --color-edge-strong: var(--edge-strong);
+
+  /*
+   * Elevation recipes. Geometry never changes between modes — only the
+   * material colors above do. Every recipe keeps the 1px machined edge,
+   * so nothing in the system can render as a borderless blob.
+   */
+  --shadow-deboss-2:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 2.5px * var(--depth))
+      calc(var(--away-y) * 2.5px * var(--depth)) calc(4px * var(--depth)) 0
+      var(--well-shade),
+    inset calc(var(--away-x) * 1px * var(--depth))
+      calc(var(--away-y) * 1px * var(--depth)) calc(8px * var(--depth)) 0
+      var(--well-shade),
+    inset calc(var(--light-x) * 1px) calc(var(--light-y) * 1px) 0 0
+      var(--well-glint),
+    calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--lip);
+  --shadow-deboss-1:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1.5px * var(--depth))
+      calc(var(--away-y) * 1.5px * var(--depth)) calc(2px * var(--depth)) 0
+      var(--well-shade),
+    inset calc(var(--light-x) * 1px) calc(var(--light-y) * 1px) 0 0
+      var(--well-glint),
+    calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--lip);
+  --shadow-flush:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi);
+  --shadow-emboss-1:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi),
+    inset calc(var(--light-x) * 1px) calc(var(--light-y) * 1px) 0 0
+      var(--edge-lo),
+    calc(var(--away-x) * 1.5px * var(--depth))
+      calc(var(--away-y) * 1.5px * var(--depth)) calc(2px * var(--depth)) -1px
+      var(--umbra),
+    calc(var(--away-x) * 4px * var(--depth))
+      calc(var(--away-y) * 4px * var(--depth)) calc(8px * var(--depth)) -2px
+      var(--penumbra);
+  --shadow-emboss-2:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi),
+    inset calc(var(--light-x) * 1px) calc(var(--light-y) * 1px) 0 0
+      var(--edge-lo),
+    calc(var(--away-x) * 3px * var(--depth))
+      calc(var(--away-y) * 3px * var(--depth)) calc(4px * var(--depth)) -1px
+      var(--umbra),
+    calc(var(--away-x) * 8px * var(--depth))
+      calc(var(--away-y) * 8px * var(--depth)) calc(12px * var(--depth)) -2px
+      var(--penumbra);
+  --shadow-emboss-3:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi),
+    inset calc(var(--light-x) * 1px) calc(var(--light-y) * 1px) 0 0
+      var(--edge-lo),
+    calc(var(--away-x) * 4.5px * var(--depth))
+      calc(var(--away-y) * 4.5px * var(--depth)) calc(6px * var(--depth)) -1px
+      var(--umbra),
+    calc(var(--away-x) * 12px * var(--depth))
+      calc(var(--away-y) * 12px * var(--depth)) calc(16px * var(--depth)) -2px
+      var(--penumbra);
+  --shadow-float-1:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi),
+    calc(var(--away-x) * 2px * var(--depth))
+      calc(var(--away-y) * 2px * var(--depth)) calc(4px * var(--depth)) -1px
+      var(--umbra),
+    calc(var(--away-x) * 8px * var(--depth))
+      calc(var(--away-y) * 8px * var(--depth)) calc(24px * var(--depth)) -4px
+      var(--penumbra),
+    0 0 1px var(--penumbra);
+  --shadow-float-2:
+    0 0 0 1px var(--edge-line),
+    inset calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0 0 var(--edge-hi),
+    calc(var(--away-x) * 4px * var(--depth))
+      calc(var(--away-y) * 4px * var(--depth)) calc(8px * var(--depth)) -2px
+      var(--umbra),
+    calc(var(--away-x) * 16px * var(--depth))
+      calc(var(--away-y) * 16px * var(--depth)) calc(48px * var(--depth)) -8px
+      var(--penumbra),
+    0 0 1px var(--penumbra);
+
+  /* Radius — machined chamfers: tight scale, deliberately clamped */
+  --radius-2xs: calc(0.125rem * var(--radius-scale));
+  --radius-xs: calc(0.25rem * var(--radius-scale));
+  --radius-sm: calc(0.375rem * var(--radius-scale));
+  --radius-md: calc(0.5rem * var(--radius-scale));
+  --radius-lg: calc(0.75rem * var(--radius-scale));
+  --radius-xl: calc(1rem * var(--radius-scale));
+  --radius-2xl: calc(1rem * var(--radius-scale));
+  --radius-3xl: calc(1rem * var(--radius-scale));
+
+  /* Type */
+  --font-sans:
+    var(--font-instrument-sans, "Instrument Sans"), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono, "JetBrains Mono"), ui-monospace, "SF Mono",
+    Menlo, monospace;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Motion */
+  --ease-press: cubic-bezier(0.2, 0.8, 0.3, 1);
+  /* @emboss-easings:start */
+  --ease-release: linear(
+    0,
+    0.0829,
+    0.2663,
+    0.4771,
+    0.671,
+    0.8266,
+    0.9377,
+    1.0078,
+    1.045,
+    1.0585,
+    1.0571,
+    1.0477,
+    1.0354,
+    1.0233,
+    1.0132,
+    1.0057,
+    1.0007,
+    0.9979,
+    0.9967,
+    0.9965,
+    0.9969,
+    0.9976,
+    0.9984,
+    1
+  );
+  --duration-release: 481ms;
+  --ease-settle: linear(
+    0,
+    0.0768,
+    0.2458,
+    0.4404,
+    0.6215,
+    0.7702,
+    0.8812,
+    0.9566,
+    1.0027,
+    1.0268,
+    1.0359,
+    1.0357,
+    1.0307,
+    1.0237,
+    1.0167,
+    1.0107,
+    1.006,
+    1.0027,
+    1.0005,
+    0.9993,
+    0.9988,
+    0.9987,
+    0.9988,
+    1
+  );
+  --duration-settle: 428ms;
+  --ease-float: linear(
+    0,
+    0.0543,
+    0.1788,
+    0.3309,
+    0.4835,
+    0.6212,
+    0.7369,
+    0.8286,
+    0.8975,
+    0.9468,
+    0.98,
+    1.0009,
+    1.0126,
+    1.018,
+    1.0193,
+    1.0181,
+    1.0156,
+    1.0127,
+    1.0097,
+    1.0071,
+    1.0049,
+    1.0032,
+    1.0019,
+    1
+  );
+  --duration-float: 466ms;
+  /* @emboss-easings:end */
+  --duration-press: 80ms;
+
+  --animate-depth-pulse: emboss-depth-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes emboss-depth-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--edge-line);
+  }
+  body {
+    background-color: var(--surface-0);
+    color: var(--ink);
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+/* Engraved text: a catch-light along the away edge, as if milled in */
+@utility text-engraved {
+  text-shadow: calc(var(--away-x) * 1px) calc(var(--away-y) * 1px) 0
+    var(--edge-hi);
+}
+
+/* Compliant focus treatment: a real outline that survives forced-colors */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &:focus-visible {
+    outline-color: var(--focus);
+  }
+}
+
+/* Expands the effective hit target of small controls to 44px */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/*
+ * While the light source is being dragged, transitions are suspended so
+ * hundreds of box-shadow interpolations don't queue against the rAF loop.
+ */
+[data-light-dragging] *,
+[data-light-dragging] *::before,
+[data-light-dragging] *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* @emboss-tokens:end */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}

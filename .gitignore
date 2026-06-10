@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# generated artifacts (rebuilt by `pnpm build`)
+/public/r/
+/public/llms.txt
+/public/llms-full.txt
+/public/docs-md/
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# env
+.env*
+
+# vercel
+.vercel

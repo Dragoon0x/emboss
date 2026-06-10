@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "registry/emboss/**/*.{ts,tsx}",
+    "demos/**/*.{ts,tsx}",
+    "scripts/*.ts",
+    "tests/**/*.{ts,tsx}",
+    "e2e/**/*.ts"
+  ],
+  "ignore": ["fixtures/**"],
+  "ignoreDependencies": [
+    "@base-ui/react",
+    "@testing-library/react",
+    "@testing-library/user-event",
+    "axe-core",
+    "class-variance-authority",
+    "motion",
+    "shadcn",
+    "zod"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "emboss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tactile-depth React component library. State is depth: pressed things depress, active things rise, and one movable light casts every shadow.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "easings:sync": "tsx scripts/generate-easings.ts",
+    "easings:check": "tsx scripts/generate-easings.ts --check",
+    "knip": "knip",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm build"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.5.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.17.0",
+    "motion": "12.40.0",
+    "next": "16.2.9",
+    "next-themes": "0.4.6",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "tailwind-merge": "3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/culori": "4.0.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.0.2",
+    "axe-core": "4.12.1",
+    "culori": "4.0.2",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.2.9",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "jsdom": "29.1.1",
+    "knip": "6.16.1",
+    "prettier": "3.8.4",
+    "prettier-plugin-tailwindcss": "0.8.0",
+    "shadcn": "4.11.0",
+    "tailwindcss": "4.3.0",
+    "tsx": "4.22.4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.61.0",
+    "vitest": "4.1.8",
+    "zod": "4.4.3"
+  }
+}
