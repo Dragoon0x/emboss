@@ -386,6 +386,112 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line recessed well with focus brightening and content-based growth in supporting browsers. Same depth grammar as the single-line input.",
+      "categories": ["forms"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A small machined well that fills and rises when checked, with check and indeterminate glyphs so state reads through color, shape, and depth together. Controlled, uncontrolled, and form-ready.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Recessed circular wells where the selected option seats an embossed accent pin. Arrow keys rove between options; selection follows the roving focus.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A picker with an embossed trigger and a floating option list; the highlighted option momentarily presses into the surface as you traverse. Full listbox keyboard behavior from the underlying primitive.",
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A fader with a milled channel, an embossed accent fill, and a thumb that lifts to a higher elevation while dragged. Keyboard steps, Home/End, and vertical orientation included.",
+      "categories": ["forms", "hardware"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time-code field rendered as a row of milled cells over a single real input, so paste, autofill, and screen readers behave like a normal text field.",
+      "categories": ["forms"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

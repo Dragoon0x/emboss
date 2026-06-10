@@ -460,6 +460,337 @@ export const components: ComponentEntry[] = [
     keywords: ["panels", "switcher"],
     gallery: { size: "md", order: 1 },
   },
+  {
+    slug: "textarea",
+    title: "Textarea",
+    description:
+      "A multi-line recessed well with focus brightening and content-based growth in supporting browsers.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/textarea.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/textarea/hero.tsx",
+        stageMinHeight: 160,
+      },
+    ],
+    api: [
+      {
+        component: "Textarea",
+        description: "Extends the native textarea element.",
+        props: [
+          {
+            name: "defaultValue / value / onChange",
+            type: "string / string / ChangeEventHandler",
+            description: "Standard controlled and uncontrolled usage.",
+          },
+        ],
+      },
+    ],
+    related: ["input"],
+    keywords: ["multiline", "notes", "form"],
+    gallery: { size: "md", order: 2 },
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    description:
+      "A small machined well that fills and rises when checked — state reads through color, shape, and depth together.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/checkbox.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "With labels",
+        file: "demos/checkbox/hero.tsx",
+        stageMinHeight: 160,
+      },
+    ],
+    api: [
+      {
+        component: "Checkbox",
+        props: [
+          {
+            name: "checked / defaultChecked / onCheckedChange",
+            type: "boolean / boolean / (checked) => void",
+            description: "Controlled and uncontrolled usage.",
+          },
+          {
+            name: "indeterminate",
+            type: "boolean",
+            default: "false",
+            description:
+              "Mixed state for subset selection; exposed as aria-checked=mixed.",
+          },
+          {
+            name: "name / value",
+            type: "string / string",
+            description: "Form participation through a hidden input.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-checked / data-unchecked / data-indeterminate",
+            description: "Reflects the current state for styling.",
+          },
+        ],
+      },
+    ],
+    keyboard: [{ keys: ["Space"], description: "Toggles the checkbox." }],
+    related: ["switch", "radio-group"],
+    keywords: ["check", "boolean", "form"],
+    gallery: { size: "sm", order: 3 },
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    description:
+      "Recessed circular wells where the selected option seats an embossed accent pin; arrow keys rove between options.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/radio-group.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "With labels",
+        file: "demos/radio-group/hero.tsx",
+        stageMinHeight: 160,
+      },
+    ],
+    api: [
+      {
+        component: "RadioGroup",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "string / string / (value) => void",
+            description: "Controlled and uncontrolled selection.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables the whole group.",
+          },
+        ],
+      },
+      {
+        component: "RadioGroupItem",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            required: true,
+            description: "The option this item represents.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-checked / data-unchecked",
+            description: "Reflects the selection for styling.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowUp", "ArrowDown"],
+        description: "Moves selection between options.",
+      },
+      { keys: ["Space"], description: "Selects the focused option." },
+    ],
+    related: ["checkbox", "select"],
+    keywords: ["options", "choice", "form"],
+    gallery: { size: "sm", order: 4 },
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description:
+      "A picker with an embossed trigger and a floating option list; the highlighted option presses into the surface as you traverse.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/select.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/select/hero.tsx",
+        stageMinHeight: 160,
+      },
+    ],
+    api: [
+      {
+        component: "Select",
+        description: "The root; renders no element of its own.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "string / string / (value) => void",
+            description: "Controlled and uncontrolled selection.",
+          },
+          {
+            name: "open / defaultOpen / onOpenChange",
+            type: "boolean / boolean / (open) => void",
+            description: "Controlled and uncontrolled open state.",
+          },
+        ],
+      },
+      {
+        component: "SelectTrigger / SelectValue",
+        description:
+          "The embossed control and the rendered current value. The chevron icon is built in.",
+        props: [],
+        dataAttributes: [
+          {
+            attribute: "data-popup-open",
+            description: "Present on the trigger while the list is open.",
+          },
+        ],
+      },
+      {
+        component: "SelectContent / SelectItem / SelectGroup / SelectLabel",
+        description:
+          "The floating list and its options. Items show a trailing check when selected.",
+        props: [
+          {
+            name: "value (SelectItem)",
+            type: "string",
+            required: true,
+            description: "The option value.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-highlighted",
+            description: "Present on the option under the pointer or cursor.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["Enter", "Space"],
+        description: "Opens the list; selects the highlighted option.",
+      },
+      {
+        keys: ["ArrowUp", "ArrowDown"],
+        description: "Moves the highlight through the options.",
+      },
+      { keys: ["Esc"], description: "Closes the list." },
+    ],
+    related: ["radio-group", "input"],
+    keywords: ["picker", "dropdown", "listbox"],
+    gallery: { size: "md", order: 5 },
+  },
+  {
+    slug: "slider",
+    title: "Slider",
+    description:
+      "A fader with a milled channel, an embossed accent fill, and a thumb that lifts to a higher elevation while dragged.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/slider.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/slider/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "Slider",
+        description:
+          "Single-value slider. The accessible name belongs to the thumb, which wraps a native range input.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "number / number / (value) => void",
+            description: "Controlled and uncontrolled usage.",
+          },
+          {
+            name: "min / max / step",
+            type: "number / number / number",
+            default: "0 / 100 / 1",
+            description: "Range and keyboard step.",
+          },
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "Fader direction.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-dragging",
+            description: "Present on the thumb while it is being dragged.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowLeft", "ArrowRight"],
+        description: "Adjusts by one step.",
+      },
+      { keys: ["Home"], description: "Jumps to the minimum." },
+      { keys: ["End"], description: "Jumps to the maximum." },
+    ],
+    related: ["switch"],
+    keywords: ["fader", "range", "gain"],
+    gallery: { size: "md", order: 6 },
+  },
+  {
+    slug: "input-otp",
+    title: "Input OTP",
+    description:
+      "A one-time-code field rendered as a row of milled cells over a single real input — paste, autofill, and screen readers all behave normally.",
+    category: "forms",
+    registryFiles: ["registry/emboss/ui/input-otp.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/input-otp/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "InputOtp",
+        description:
+          "Extends the native input element. Editing happens at the end of the value, like a terminal prompt.",
+        props: [
+          {
+            name: "length",
+            type: "number",
+            default: "6",
+            description: "Number of character cells.",
+          },
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "string / string / (value) => void",
+            description: "Controlled and uncontrolled usage.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-active",
+            description:
+              "Present on the cell that will receive the next character while focused.",
+          },
+        ],
+      },
+    ],
+    related: ["input"],
+    keywords: ["otp", "code", "verification", "2fa"],
+    gallery: { size: "md", order: 7 },
+  },
 ];
 
 export const componentBySlug = new Map(

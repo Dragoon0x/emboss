@@ -23,4 +23,10 @@ export const demoComponents: Record<string, ComponentType> = {
   "switch/labelled": dynamic(() => import("./switch/labelled")),
   "switch/disabled": dynamic(() => import("./switch/disabled")),
   "tabs/hero": dynamic(() => import("./tabs/hero")),
+  "textarea/hero": dynamic(() => import("./textarea/hero")),
+  "checkbox/hero": dynamic(() => import("./checkbox/hero")),
+  "radio-group/hero": dynamic(() => import("./radio-group/hero")),
+  "select/hero": dynamic(() => import("./select/hero")),
+  "slider/hero": dynamic(() => import("./slider/hero")),
+  "input-otp/hero": dynamic(() => import("./input-otp/hero")),
 };
