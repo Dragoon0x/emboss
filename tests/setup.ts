@@ -1,5 +1,10 @@
 import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
+
+afterEach(() => {
+  cleanup();
+});
 
 /**
  * jsdom is missing several browser APIs that Base UI and motion rely on.

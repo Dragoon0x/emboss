@@ -2,26 +2,23 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import { Button } from "@/registry/emboss/ui/button";
 
-/** Temporary scheme toggle for the lab; replaced by the library Switch later. */
+/** Flips the color scheme using the library's own Button. */
 export function SchemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <button
-      type="button"
+    <Button
+      size="icon"
       aria-label="Toggle color scheme"
+      className={className}
       onClick={() => {
         setTheme(resolvedTheme === "dark" ? "light" : "dark");
       }}
-      className={cn(
-        "inline-flex size-9 items-center justify-center rounded-md bg-surface-2 text-ink shadow-emboss-1 focus-ring transition-shadow hover:shadow-emboss-2 active:shadow-flush",
-        className,
-      )}
     >
-      <Sun className="size-4 dark:hidden" aria-hidden />
-      <Moon className="hidden size-4 dark:block" aria-hidden />
-    </button>
+      <Sun className="dark:hidden" aria-hidden />
+      <Moon className="hidden dark:block" aria-hidden />
+    </Button>
   );
 }

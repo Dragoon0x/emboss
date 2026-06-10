@@ -90,6 +90,9 @@ importers:
       knip:
         specifier: 6.16.1
         version: 6.16.1
+      postcss:
+        specifier: ^8.5.15
+        version: 8.5.15
       prettier:
         specifier: 3.8.4
         version: 3.8.4

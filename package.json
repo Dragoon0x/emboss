@@ -17,7 +17,8 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "registry:build": "shadcn build",
+    "build": "pnpm registry:build && next build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
@@ -26,8 +27,12 @@
     "test:watch": "vitest",
     "easings:sync": "tsx scripts/generate-easings.ts",
     "easings:check": "tsx scripts/generate-easings.ts --check",
+    "tokens:sync": "tsx scripts/sync-tokens.ts",
+    "tokens:check": "tsx scripts/sync-tokens.ts --check",
+    "validate:registry": "tsx scripts/validate-registry.ts",
+    "validate:registry:smoke": "tsx scripts/validate-registry.ts --smoke",
     "knip": "knip",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm build"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm build && pnpm validate:registry:smoke"
   },
   "dependencies": {
     "@base-ui/react": "1.5.0",
@@ -59,6 +64,7 @@
     "eslint-plugin-jsx-a11y": "6.10.2",
     "jsdom": "29.1.1",
     "knip": "6.16.1",
+    "postcss": "^8.5.15",
     "prettier": "3.8.4",
     "prettier-plugin-tailwindcss": "0.8.0",
     "shadcn": "4.11.0",

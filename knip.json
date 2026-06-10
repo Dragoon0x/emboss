@@ -8,14 +8,5 @@
     "e2e/**/*.ts"
   ],
   "ignore": ["fixtures/**"],
-  "ignoreDependencies": [
-    "@base-ui/react",
-    "@testing-library/react",
-    "@testing-library/user-event",
-    "axe-core",
-    "class-variance-authority",
-    "motion",
-    "shadcn",
-    "zod"
-  ]
+  "ignoreDependencies": ["motion"]
 }

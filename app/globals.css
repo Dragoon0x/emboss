@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
-/* @emboss-tokens:start */
-
 @custom-variant dark (&:where(.dark, .dark *));
-@custom-variant pressed (&[data-pressed]);
+
+/* @emboss-tokens:start */
 
 :root {
   /*
@@ -21,7 +20,7 @@
 
   /* Scale factors exposed to theming */
   --radius-scale: 1;
-  --accent-h: 35;
+  --accent-h: 45;
 
   /* Material — light mode */
   --edge-line: oklch(0.8 0.008 250);
@@ -48,10 +47,11 @@
   --ink-faint: oklch(0.49 0.02 255);
   --ink-inverse: oklch(0.97 0.005 250);
 
-  /* Accent — hue is tunable; lightness is locked by contrast tests */
-  --accent: oklch(0.52 0.17 var(--accent-h));
-  --accent-deep: oklch(0.46 0.17 var(--accent-h));
-  --accent-fg: oklch(0.985 0.005 var(--accent-h));
+  /* Accent — hue is tunable; lightness is locked by contrast tests.
+     Vivid signal color with dark ink, like a machined warning label. */
+  --accent: oklch(0.66 0.19 var(--accent-h));
+  --accent-deep: oklch(0.6 0.19 var(--accent-h));
+  --accent-fg: oklch(0.16 0.02 var(--accent-h));
   --accent-surface: oklch(0.94 0.04 var(--accent-h));
 
   /* Semantic states */
