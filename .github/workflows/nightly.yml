@@ -1,0 +1,22 @@
+name: Nightly drift check
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The consumer fixture resolves floating dependency versions, so this
+      # catches upstream releases that would break fresh installs.
+      - run: pnpm validate:registry:smoke

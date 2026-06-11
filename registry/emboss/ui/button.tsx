@@ -15,7 +15,7 @@ const buttonVariants = cva(
           "bg-danger text-danger-fg shadow-emboss-1 hover:shadow-emboss-2 active:shadow-flush",
         ghost:
           "text-ink hover:bg-surface-1 hover:shadow-flush active:bg-well active:shadow-deboss-1",
-        link: "h-auto px-0 text-accent underline-offset-4 hover:underline active:translate-none",
+        link: "h-auto px-0 text-accent-ink underline-offset-4 hover:underline active:translate-none",
       },
       size: {
         sm: "h-(--control-sm) px-3",

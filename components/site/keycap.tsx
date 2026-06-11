@@ -82,15 +82,13 @@ export function Keycap() {
 
     const isIdleTarget = () => {
       const active = document.activeElement;
-      return (
-        !active ||
-        active === document.body ||
-        active === buttonRef.current ||
-        active.tagName === "MAIN"
-      );
+      return !active || active === document.body || active.tagName === "MAIN";
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
+      // Synthetic re-dispatches must not re-enter, and a focused keycap
+      // already handles Enter natively.
+      if (!event.isTrusted) return;
       if (event.key !== "Enter" || event.repeat) return;
       if (!inViewRef.current || !isIdleTarget()) return;
       buttonRef.current?.focus();

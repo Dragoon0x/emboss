@@ -52,6 +52,7 @@
   --accent: oklch(0.66 0.19 var(--accent-h));
   --accent-deep: oklch(0.6 0.19 var(--accent-h));
   --accent-fg: oklch(0.16 0.02 var(--accent-h));
+  --accent-ink: oklch(0.5 0.15 var(--accent-h));
   --accent-surface: oklch(0.94 0.04 var(--accent-h));
 
   /* Semantic states */
@@ -100,6 +101,7 @@
   --ink-faint: oklch(0.69 0.015 255);
   --ink-inverse: oklch(0.21 0.015 255);
 
+  --accent-ink: oklch(0.78 0.12 var(--accent-h));
   --accent-surface: oklch(0.3 0.06 var(--accent-h));
   --positive-surface: oklch(0.3 0.05 152);
   --warning-surface: oklch(0.3 0.05 90);
@@ -124,6 +126,7 @@
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-surface: var(--accent-surface);
   --color-positive: var(--positive);
   --color-positive-fg: var(--positive-fg);

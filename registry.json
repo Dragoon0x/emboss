@@ -23,6 +23,7 @@
           "color-accent": "var(--accent)",
           "color-accent-deep": "var(--accent-deep)",
           "color-accent-fg": "var(--accent-fg)",
+          "color-accent-ink": "var(--accent-ink)",
           "color-accent-surface": "var(--accent-surface)",
           "color-positive": "var(--positive)",
           "color-positive-fg": "var(--positive-fg)",
@@ -103,6 +104,7 @@
           "accent": "oklch(0.66 0.19 var(--accent-h))",
           "accent-deep": "oklch(0.6 0.19 var(--accent-h))",
           "accent-fg": "oklch(0.16 0.02 var(--accent-h))",
+          "accent-ink": "oklch(0.5 0.15 var(--accent-h))",
           "accent-surface": "oklch(0.94 0.04 var(--accent-h))",
           "positive": "oklch(0.5 0.13 152)",
           "positive-fg": "oklch(0.985 0.01 152)",
@@ -141,6 +143,7 @@
           "ink-muted": "oklch(0.74 0.012 255)",
           "ink-faint": "oklch(0.69 0.015 255)",
           "ink-inverse": "oklch(0.21 0.015 255)",
+          "accent-ink": "oklch(0.78 0.12 var(--accent-h))",
           "accent-surface": "oklch(0.3 0.06 var(--accent-h))",
           "positive-surface": "oklch(0.3 0.05 152)",
           "warning-surface": "oklch(0.3 0.05 90)",
@@ -259,7 +262,7 @@
       "name": "springs",
       "type": "registry:lib",
       "title": "Springs",
-      "description": "Named spring presets \u2014 press, release, settle, float, and detent \u2014 shared by every animated Emboss component so motion stays physically consistent.",
+      "description": "Named spring presets — press, release, settle, float, and detent — shared by every animated Emboss component so motion stays physically consistent.",
       "dependencies": [],
       "files": [
         {
@@ -301,7 +304,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A momentary push button that rests embossed, depresses to flush while held, and springs back with a machined overshoot. Server-safe \u2014 the press physics are pure CSS; links can wear buttonVariants.",
+      "description": "A momentary push button that rests embossed, depresses to flush while held, and springs back with a machined overshoot. Server-safe — the press physics are pure CSS; links can wear buttonVariants.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
@@ -662,7 +665,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A machined score line \u2014 a hairline groove whose catch-light follows the global light source. Horizontal or vertical, semantic by default.",
+      "description": "A machined score line — a hairline groove whose catch-light follows the global light source. Horizontal or vertical, semantic by default.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
@@ -734,7 +737,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A portrait set into a machined bezel \u2014 the image sits debossed inside the ring and the fallback engraves mono initials. Three sizes.",
+      "description": "A portrait set into a machined bezel — the image sits debossed inside the ring and the fallback engraves mono initials. Three sizes.",
       "categories": ["display"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
@@ -752,7 +755,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "A trail of locations where the current page sits gently debossed \u2014 latched into the chassis \u2014 and carries aria-current for assistive tech.",
+      "description": "A trail of locations where the current page sits gently debossed — latched into the chassis — and carries aria-current for assistive tech.",
       "categories": ["navigation"],
       "dependencies": ["lucide-react"],
       "registryDependencies": [
@@ -916,7 +919,7 @@
       "name": "streaming-text",
       "type": "registry:ui",
       "title": "Streaming Text",
-      "description": "Token-streaming text whose tail fades as if still being machined, with a blinking caret slab and aria-busy semantics \u2014 no per-character animation, no layout thrash.",
+      "description": "Token-streaming text whose tail fades as if still being machined, with a blinking caret slab and aria-busy semantics — no per-character animation, no layout thrash.",
       "categories": ["ai"],
       "dependencies": [],
       "registryDependencies": [

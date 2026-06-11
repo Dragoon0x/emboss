@@ -32,9 +32,10 @@
     "validate:registry": "tsx scripts/validate-registry.ts",
     "validate:registry:smoke": "tsx scripts/validate-registry.ts --smoke",
     "knip": "knip",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm validate:content && pnpm build && pnpm validate:registry:smoke",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm validate:content && pnpm build && pnpm validate:registry:smoke && pnpm e2e",
     "validate:content": "tsx scripts/validate-content.ts",
-    "llms:build": "tsx scripts/build-llms.ts"
+    "llms:build": "tsx scripts/build-llms.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "1.5.0",
@@ -48,6 +49,8 @@
     "tailwind-merge": "3.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.11.3",
+    "@playwright/test": "1.60.0",
     "@tailwindcss/postcss": "4.3.0",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.2",

@@ -60,6 +60,7 @@ const TEXT_ON_SURFACES = [
   { token: "--ink", min: 7 },
   { token: "--ink-muted", min: 4.5 },
   { token: "--ink-faint", min: 4.5 },
+  { token: "--accent-ink", min: 4.5 },
 ] as const;
 
 const FG_ON_BASE = [
