@@ -50,7 +50,7 @@ function BreadcrumbLink({
     <a
       data-slot="breadcrumb-link"
       className={cn(
-        "focus-ring rounded-xs transition-colors hover:text-ink",
+        "rounded-xs focus-ring transition-colors hover:text-ink",
         className,
       )}
       {...props}

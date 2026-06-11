@@ -332,6 +332,7 @@
 
   --animate-depth-pulse: emboss-depth-pulse 1.6s ease-in-out infinite;
   --animate-sheen: emboss-sheen 1.8s ease-in-out infinite;
+  --animate-progress-sweep: emboss-progress-sweep 1.4s ease-in-out infinite;
 }
 
 @keyframes emboss-depth-pulse {
@@ -350,6 +351,15 @@
   }
   100% {
     transform: translateX(100%);
+  }
+}
+
+@keyframes emboss-progress-sweep {
+  0% {
+    translate: -110% 0;
+  }
+  100% {
+    translate: 260% 0;
   }
 }
 

@@ -1569,6 +1569,244 @@ export const components: ComponentEntry[] = [
     keywords: ["segments", "toggle group", "switcher"],
     gallery: { size: "md", order: 4 },
   },
+  {
+    slug: "progress",
+    title: "Progress",
+    description:
+      "A milled channel filling with accent — indeterminate state sweeps instead of pretending to know the total.",
+    category: "hardware",
+    registryFiles: ["registry/emboss/ui/progress.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Determinate",
+        file: "demos/progress/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "Progress",
+        description:
+          "Pass value={null} for indeterminate. Label with aria-label or the ProgressLabel part.",
+        props: [
+          {
+            name: "value",
+            type: "number | null",
+            required: true,
+            description:
+              "Current progress; null renders the indeterminate sweep.",
+          },
+          {
+            name: "min / max",
+            type: "number / number",
+            default: "0 / 100",
+            description: "Range of the channel.",
+          },
+        ],
+      },
+      {
+        component: "ProgressLabel / ProgressValue",
+        description:
+          "Optional labelled readout parts, wired to the progressbar by the primitive.",
+        props: [],
+      },
+    ],
+    related: ["meter", "skeleton"],
+    keywords: ["loading", "bar", "percent"],
+    gallery: { size: "md", order: 4 },
+  },
+  {
+    slug: "stepper",
+    title: "Stepper",
+    description:
+      "A machined number input — a mono readout milled into the chassis, flanked by keycap buttons that auto-repeat when held.",
+    category: "hardware",
+    registryFiles: ["registry/emboss/ui/stepper.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/stepper/hero.tsx",
+        stageMinHeight: 100,
+      },
+    ],
+    api: [
+      {
+        component: "Stepper",
+        description:
+          "Extends the underlying number field root. The readout is also a scrub area — drag it horizontally to change the value.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "number / number / (value) => void",
+            description: "Controlled and uncontrolled usage.",
+          },
+          {
+            name: "min / max / step",
+            type: "number / number / number",
+            description: "Range and step of the field.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables the field and keycaps.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: ["ArrowUp", "ArrowDown"], description: "Steps the value." },
+      { keys: ["Home", "End"], description: "Jumps to min or max." },
+    ],
+    related: ["knob", "input"],
+    keywords: ["number", "spinner", "increment"],
+    gallery: { size: "sm", order: 2 },
+  },
+  {
+    slug: "knob",
+    title: "Knob",
+    description:
+      "A rotary control machined into a recess — drag vertically to turn it, pro-audio style, or drive it entirely from the keyboard.",
+    category: "hardware",
+    registryFiles: ["registry/emboss/ui/knob.tsx"],
+    dependencies: ["motion"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/knob/hero.tsx",
+        stageMinHeight: 180,
+      },
+      {
+        id: "channel-strip",
+        title: "The channel strip",
+        description:
+          "Every hardware control on one plate: knob, fader, meter, trim stepper, width segments, and the power switch.",
+        file: "demos/knob/channel-strip.tsx",
+        stageMinHeight: 320,
+      },
+    ],
+    api: [
+      {
+        component: "Knob",
+        description:
+          "A custom slider: role=slider with full value semantics. Always provide aria-label or aria-labelledby.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "number / number / (value) => void",
+            description: "Controlled and uncontrolled usage.",
+          },
+          {
+            name: "min / max / step",
+            type: "number / number / number",
+            default: "0 / 100 / 1",
+            description: "Range and step of the dial.",
+          },
+          {
+            name: "getValueText",
+            type: "(value) => string",
+            description:
+              "Formats the announced value, e.g. degrees or decibels.",
+          },
+          {
+            name: "size",
+            type: '"md" | "lg"',
+            default: '"md"',
+            description: "Diameter of the recess.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Disables interaction.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-disabled",
+            description: "Present while disabled.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowUp", "ArrowRight"],
+        description: "Raises the value by one step.",
+      },
+      {
+        keys: ["ArrowDown", "ArrowLeft"],
+        description: "Lowers the value by one step.",
+      },
+      {
+        keys: ["Shift", "ArrowUp"],
+        description: "Coarse move: ten steps at once.",
+      },
+      { keys: ["PageUp", "PageDown"], description: "Jumps ten steps." },
+      { keys: ["Home", "End"], description: "Jumps to min or max." },
+    ],
+    related: ["slider", "stepper"],
+    keywords: ["rotary", "dial", "pot"],
+    gallery: { size: "md", order: 1 },
+  },
+  {
+    slug: "meter",
+    title: "Meter",
+    description:
+      "A level meter milled into the chassis — zone colors are painted into the channel and a shutter covers what the value hasn't reached.",
+    category: "hardware",
+    registryFiles: ["registry/emboss/ui/meter.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Live level",
+        file: "demos/meter/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "Meter",
+        description:
+          "Read-only meter semantics from the primitive; label with aria-label or the MeterLabel part.",
+        props: [
+          {
+            name: "value",
+            type: "number",
+            required: true,
+            description: "Current reading.",
+          },
+          {
+            name: "min / max",
+            type: "number / number",
+            default: "0 / 100",
+            description: "Range of the scale.",
+          },
+          {
+            name: "warnAt / dangerAt",
+            type: "number / number",
+            default: "0.7 / 0.9",
+            description: "Zone boundaries as fractions of the range.",
+          },
+        ],
+      },
+      {
+        component: "MeterLabel / MeterValue",
+        description:
+          "Optional labelled readout parts, wired to the meter by the primitive.",
+        props: [],
+      },
+    ],
+    related: ["progress", "knob"],
+    keywords: ["level", "vu", "gauge"],
+    gallery: { size: "md", order: 3 },
+  },
 ];
 
 export const componentBySlug = new Map(

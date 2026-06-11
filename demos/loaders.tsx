@@ -45,4 +45,9 @@ export const demoComponents: Record<string, ComponentType> = {
   "breadcrumb/hero": dynamic(() => import("./breadcrumb/hero")),
   "pagination/hero": dynamic(() => import("./pagination/hero")),
   "segmented-control/hero": dynamic(() => import("./segmented-control/hero")),
+  "progress/hero": dynamic(() => import("./progress/hero")),
+  "stepper/hero": dynamic(() => import("./stepper/hero")),
+  "knob/hero": dynamic(() => import("./knob/hero")),
+  "knob/channel-strip": dynamic(() => import("./knob/channel-strip")),
+  "meter/hero": dynamic(() => import("./meter/hero")),
 };
