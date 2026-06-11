@@ -909,7 +909,7 @@ export const components: ComponentEntry[] = [
             description: "Controlled and uncontrolled open state.",
           },
           {
-            name: "showClose",
+            name: "showCloseButton",
             type: "boolean",
             default: "true",
             description:

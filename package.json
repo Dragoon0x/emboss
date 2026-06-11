@@ -18,7 +18,7 @@
   "scripts": {
     "dev": "next dev",
     "registry:build": "shadcn build",
-    "build": "pnpm registry:build && next build",
+    "build": "pnpm registry:build && pnpm llms:build && next build",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
@@ -33,7 +33,8 @@
     "validate:registry:smoke": "tsx scripts/validate-registry.ts --smoke",
     "knip": "knip",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm easings:check && pnpm tokens:check && pnpm test && pnpm knip && pnpm validate:registry && pnpm validate:content && pnpm build && pnpm validate:registry:smoke",
-    "validate:content": "tsx scripts/validate-content.ts"
+    "validate:content": "tsx scripts/validate-content.ts",
+    "llms:build": "tsx scripts/build-llms.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.5.0",

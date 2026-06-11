@@ -3,7 +3,7 @@
 import * as React from "react";
 
 /** The five tunable physics variables, shared with the pre-paint restore script. */
-export const OVERRIDE_KEYS = [
+const OVERRIDE_KEYS = [
   "--light-x",
   "--light-y",
   "--depth",
@@ -15,7 +15,7 @@ export type OverrideKey = (typeof OVERRIDE_KEYS)[number];
 export type Overrides = Partial<Record<OverrideKey, number>>;
 
 /** Token defaults, used for the emitted snippet when a knob is untouched. */
-export const OVERRIDE_DEFAULTS: Record<OverrideKey, number> = {
+const OVERRIDE_DEFAULTS: Record<OverrideKey, number> = {
   "--light-x": -0.45,
   "--light-y": -0.89,
   "--depth": 1,

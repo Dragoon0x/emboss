@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CommandMenu } from "./command-menu";
 import { SchemeToggle } from "./scheme-toggle";
 
 /** The persistent machined bar across the top of every page. */
@@ -25,6 +26,7 @@ export function SiteHeader() {
           >
             Components
           </Link>
+          <CommandMenu />
           <SchemeToggle className="ms-2" />
         </nav>
       </div>

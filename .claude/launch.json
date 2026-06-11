@@ -4,22 +4,13 @@
     {
       "name": "emboss-dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "dev"
-      ],
+      "runtimeArgs": ["dev"],
       "port": 3000
     },
     {
       "name": "emboss-static",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": [
-        "exec",
-        "serve",
-        "out",
-        "-l",
-        "4173",
-        "--no-clipboard"
-      ],
+      "runtimeArgs": ["exec", "serve", "out", "-l", "4173", "--no-clipboard"],
       "port": 4173
     }
   ]
