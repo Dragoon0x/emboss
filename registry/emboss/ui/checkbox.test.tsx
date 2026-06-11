@@ -93,7 +93,9 @@ describe("Checkbox", () => {
         />
       </form>,
     );
-    const data = new FormData(screen.getByRole("form", { name: "settings" }));
+    const form = document.querySelector("form");
+    if (!form) throw new Error("form not rendered");
+    const data = new FormData(form);
     expect(data.get("limiter")).toBe("on");
   });
 });

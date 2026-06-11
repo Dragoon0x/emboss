@@ -77,8 +77,9 @@ describe("Switch", () => {
         <Switch aria-label="Power" name="power" value="on" defaultChecked />
       </form>,
     );
-    const form = screen.getByRole("form", { name: "settings" });
-    const data = new FormData(form as HTMLFormElement);
+    const form = document.querySelector("form");
+    if (!form) throw new Error("form not rendered");
+    const data = new FormData(form);
     expect(data.get("power")).toBe("on");
   });
 });

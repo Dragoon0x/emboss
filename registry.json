@@ -492,6 +492,136 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A floating micro-plate that labels a control on hover or focus. Ink-inverse surface, mono shortcut hints, and a pure-CSS rise along the light vector.",
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to its trigger, with title and description wired for assistive tech. Rises to float elevation with the spring-matched ease.",
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal plate at the highest float elevation. Opening physically recesses the page behind a darkened backdrop; focus is trapped and returned on close.",
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "An edge-anchored tray that slides in from any side and hovers above the page with a live penumbra. Built on the dialog primitive with full focus management.",
+      "categories": ["overlay"],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A floating menu of actions with submenus, checkbox and radio items. The highlighted row presses momentarily into the surface; destructive items carry danger ink.",
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Floating notification plates with an imperative handle: call toast.add from anywhere and the mounted Toaster renders it. Timers, swipe, and live-region announcements included.",
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A filtering command list with combobox semantics: focus stays in the input while a virtual highlight walks the visible options. Groups hide themselves when empty.",
+      "categories": ["overlay"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

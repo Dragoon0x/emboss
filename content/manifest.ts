@@ -791,6 +791,423 @@ export const components: ComponentEntry[] = [
     keywords: ["otp", "code", "verification", "2fa"],
     gallery: { size: "md", order: 7 },
   },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    description:
+      "A floating micro-plate that labels a control on hover or focus, with mono shortcut hints.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/tooltip.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/tooltip/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "TooltipProvider",
+        description:
+          "Groups tooltips so neighbors open without re-waiting the delay.",
+        props: [
+          {
+            name: "delay",
+            type: "number",
+            default: "600",
+            description:
+              "Hover delay in milliseconds before the tooltip opens.",
+          },
+        ],
+      },
+      {
+        component: "Tooltip / TooltipTrigger / TooltipContent",
+        description:
+          "Root state, the anchored control, and the floating plate.",
+        props: [
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "8",
+            description: "Gap between trigger and plate (TooltipContent).",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: ["Tab"], description: "Focusing the trigger shows the tooltip." },
+      { keys: ["Esc"], description: "Hides the tooltip." },
+    ],
+    related: ["popover", "kbd"],
+    keywords: ["hint", "label"],
+    gallery: { size: "sm", order: 4 },
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    description:
+      "A floating panel anchored to its trigger, with title and description wired for assistive tech.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/popover.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/popover/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "Popover / PopoverTrigger / PopoverContent",
+        description:
+          "Root state, anchored trigger, and the floating panel. Title and description parts label the panel.",
+        props: [
+          {
+            name: "open / defaultOpen / onOpenChange",
+            type: "boolean / boolean / (open) => void",
+            description: "Controlled and uncontrolled open state.",
+          },
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "8",
+            description: "Gap between trigger and panel (PopoverContent).",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: ["Esc"], description: "Closes the popover and returns focus." },
+    ],
+    related: ["tooltip", "dialog"],
+    keywords: ["panel", "anchored"],
+    gallery: { size: "md", order: 5 },
+  },
+  {
+    slug: "dialog",
+    title: "Dialog",
+    description:
+      "A modal plate at the highest float elevation; the page physically recesses behind it while focus is trapped.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/dialog.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/dialog/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "Dialog / DialogTrigger / DialogContent",
+        description:
+          "Root state, trigger, and the modal plate. DialogTitle and DialogDescription are required for accessible naming; DialogClose closes from inside.",
+        props: [
+          {
+            name: "open / defaultOpen / onOpenChange",
+            type: "boolean / boolean / (open) => void",
+            description: "Controlled and uncontrolled open state.",
+          },
+          {
+            name: "showClose",
+            type: "boolean",
+            default: "true",
+            description:
+              "Whether DialogContent renders the corner close button.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["Esc"],
+        description: "Closes the dialog and returns focus to the trigger.",
+      },
+      {
+        keys: ["Tab"],
+        description: "Cycles focus inside the dialog while open.",
+      },
+    ],
+    related: ["sheet", "popover"],
+    keywords: ["modal", "confirm"],
+    gallery: { size: "md", order: 1 },
+  },
+  {
+    slug: "sheet",
+    title: "Sheet",
+    description:
+      "An edge-anchored tray that slides in from any side and hovers above the page with a live penumbra.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/sheet.tsx"],
+    dependencies: [
+      "@base-ui/react",
+      "class-variance-authority",
+      "lucide-react",
+    ],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/sheet/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "Sheet / SheetTrigger / SheetContent",
+        description:
+          "Root state, trigger, and the edge tray. SheetTitle and SheetDescription label the tray.",
+        props: [
+          {
+            name: "side",
+            type: '"top" | "right" | "bottom" | "left"',
+            default: '"right"',
+            description: "Which edge the tray is anchored to (SheetContent).",
+          },
+          {
+            name: "open / defaultOpen / onOpenChange",
+            type: "boolean / boolean / (open) => void",
+            description: "Controlled and uncontrolled open state.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["Esc"],
+        description: "Closes the sheet and returns focus to the trigger.",
+      },
+    ],
+    related: ["dialog"],
+    keywords: ["drawer", "tray", "panel"],
+    gallery: { size: "md", order: 2 },
+  },
+  {
+    slug: "dropdown-menu",
+    title: "Dropdown Menu",
+    description:
+      "A floating menu of actions with submenus, checkbox and radio items; the highlighted row presses momentarily into the surface.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/dropdown-menu.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/dropdown-menu/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "DropdownMenu / DropdownMenuTrigger / DropdownMenuContent",
+        description: "Root state, trigger, and the floating list.",
+        props: [
+          {
+            name: "sideOffset",
+            type: "number",
+            default: "6",
+            description: "Gap between trigger and menu (DropdownMenuContent).",
+          },
+        ],
+      },
+      {
+        component: "DropdownMenuItem",
+        props: [
+          {
+            name: "variant",
+            type: '"default" | "destructive"',
+            default: '"default"',
+            description: "Destructive items carry danger ink.",
+          },
+          {
+            name: "onClick",
+            type: "MouseEventHandler",
+            description: "Runs when the item is activated.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-highlighted",
+            description: "Present on the virtually focused item.",
+          },
+        ],
+      },
+      {
+        component:
+          "DropdownMenuCheckboxItem / DropdownMenuRadioGroup / DropdownMenuRadioItem",
+        description: "Stateful items with check and radio indicators.",
+        props: [
+          {
+            name: "checked / defaultChecked / onCheckedChange",
+            type: "boolean / boolean / (checked) => void",
+            description: "Checkbox item state (checkbox items).",
+          },
+        ],
+      },
+      {
+        component:
+          "DropdownMenuLabel / DropdownMenuSeparator / DropdownMenuGroup / DropdownMenuSub*",
+        description:
+          "Engraved group labels, machined separators, grouping, and submenu parts.",
+        props: [],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowDown", "ArrowUp"],
+        description: "Moves the highlight through the menu.",
+      },
+      { keys: ["Enter"], description: "Activates the highlighted item." },
+      { keys: ["ArrowRight"], description: "Opens a submenu." },
+      { keys: ["Esc"], description: "Closes the menu and returns focus." },
+    ],
+    related: ["select", "command"],
+    keywords: ["menu", "actions", "context"],
+    gallery: { size: "md", order: 3 },
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    description:
+      "Floating notification plates with an imperative handle — call toast.add anywhere and the mounted Toaster renders it.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/toast.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/toast/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "Toaster",
+        description:
+          "Mount once near the app root; renders the stacked plates in the bottom-right corner.",
+        props: [
+          {
+            name: "className",
+            type: "string",
+            description: "Extends the viewport, e.g. to reposition the stack.",
+          },
+        ],
+      },
+      {
+        component: "toast",
+        description:
+          "The imperative manager. toast.add({ title, description, type }) returns an id; toast.close(id) dismisses; toast.promise(promise, { loading, success, error }) tracks an async task.",
+        props: [
+          {
+            name: "timeout",
+            type: "number",
+            default: "5000",
+            description:
+              "Auto-dismiss delay for an added toast, in milliseconds.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      { keys: ["F6"], description: "Moves focus to the toast viewport." },
+    ],
+    related: ["dialog"],
+    keywords: ["notification", "snackbar", "alert"],
+    gallery: { size: "sm", order: 6 },
+  },
+  {
+    slug: "command",
+    title: "Command",
+    description:
+      "A filtering command list with combobox semantics — the virtual highlight walks visible options while focus stays in the input.",
+    category: "overlay",
+    registryFiles: ["registry/emboss/ui/command.tsx"],
+    dependencies: ["lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/command/hero.tsx",
+        stageMinHeight: 320,
+      },
+    ],
+    api: [
+      {
+        component: "Command / CommandInput / CommandList / CommandEmpty",
+        description:
+          "The filtering container, its combobox input, the listbox, and the no-results state.",
+        props: [],
+      },
+      {
+        component: "CommandGroup",
+        description:
+          "A labelled group that hides itself when none of its items match.",
+        props: [
+          {
+            name: "heading",
+            type: "string",
+            required: true,
+            description: "The engraved group label.",
+          },
+        ],
+      },
+      {
+        component: "CommandItem",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            required: true,
+            description: "The text the item is filtered by.",
+          },
+          {
+            name: "keywords",
+            type: "string[]",
+            description: "Extra search terms.",
+          },
+          {
+            name: "onSelect",
+            type: "() => void",
+            description: "Runs on Enter or click.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Removes the item from filtering and selection.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-active",
+            description: "Present on the virtually highlighted option.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowDown", "ArrowUp"],
+        description: "Moves the highlight through visible options.",
+      },
+      {
+        keys: ["Home", "End"],
+        description: "Jumps to the first or last option.",
+      },
+      { keys: ["Enter"], description: "Selects the highlighted option." },
+    ],
+    related: ["dropdown-menu", "input"],
+    keywords: ["palette", "search", "cmdk"],
+    gallery: { size: "lg", order: 7 },
+  },
 ];
 
 export const componentBySlug = new Map(

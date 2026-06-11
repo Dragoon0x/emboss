@@ -29,4 +29,11 @@ export const demoComponents: Record<string, ComponentType> = {
   "select/hero": dynamic(() => import("./select/hero")),
   "slider/hero": dynamic(() => import("./slider/hero")),
   "input-otp/hero": dynamic(() => import("./input-otp/hero")),
+  "tooltip/hero": dynamic(() => import("./tooltip/hero")),
+  "popover/hero": dynamic(() => import("./popover/hero")),
+  "dialog/hero": dynamic(() => import("./dialog/hero")),
+  "sheet/hero": dynamic(() => import("./sheet/hero")),
+  "dropdown-menu/hero": dynamic(() => import("./dropdown-menu/hero")),
+  "toast/hero": dynamic(() => import("./toast/hero")),
+  "command/hero": dynamic(() => import("./command/hero")),
 };
