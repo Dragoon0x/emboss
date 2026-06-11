@@ -3,7 +3,7 @@ import { CommandWell } from "@/components/docs/install-block";
 
 const registriesSnippet = `{
   "registries": {
-    "@emboss": "https://emboss.dev/r/{name}.json"
+    "@emboss": "https://emboss-one.vercel.app/r/{name}.json"
   }
 }`;
 
