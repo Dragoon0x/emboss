@@ -36,4 +36,13 @@ export const demoComponents: Record<string, ComponentType> = {
   "dropdown-menu/hero": dynamic(() => import("./dropdown-menu/hero")),
   "toast/hero": dynamic(() => import("./toast/hero")),
   "command/hero": dynamic(() => import("./command/hero")),
+  "badge/hero": dynamic(() => import("./badge/hero")),
+  "separator/hero": dynamic(() => import("./separator/hero")),
+  "skeleton/hero": dynamic(() => import("./skeleton/hero")),
+  "table/hero": dynamic(() => import("./table/hero")),
+  "accordion/hero": dynamic(() => import("./accordion/hero")),
+  "avatar/hero": dynamic(() => import("./avatar/hero")),
+  "breadcrumb/hero": dynamic(() => import("./breadcrumb/hero")),
+  "pagination/hero": dynamic(() => import("./pagination/hero")),
+  "segmented-control/hero": dynamic(() => import("./segmented-control/hero")),
 };

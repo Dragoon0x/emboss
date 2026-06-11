@@ -1208,6 +1208,367 @@ export const components: ComponentEntry[] = [
     keywords: ["palette", "search", "cmdk"],
     gallery: { size: "lg", order: 7 },
   },
+  {
+    slug: "badge",
+    title: "Badge",
+    description:
+      "An etched part-number chip in neutral, semantic, and outline tints — the label text always carries the meaning.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/badge.tsx"],
+    dependencies: ["class-variance-authority"],
+    demos: [
+      {
+        id: "hero",
+        title: "Variants",
+        file: "demos/badge/hero.tsx",
+        stageMinHeight: 96,
+      },
+    ],
+    api: [
+      {
+        component: "Badge",
+        description: "Extends the native span element.",
+        props: [
+          {
+            name: "variant",
+            type: '"neutral" | "accent" | "positive" | "warning" | "danger" | "outline"',
+            default: '"neutral"',
+            description:
+              "Tint of the chip; semantic variants use the matching surface tints.",
+          },
+        ],
+      },
+    ],
+    related: ["card", "table"],
+    keywords: ["chip", "tag", "status"],
+    gallery: { size: "sm", order: 3 },
+  },
+  {
+    slug: "separator",
+    title: "Separator",
+    description:
+      "A machined score line — a hairline groove whose catch-light follows the global light source.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/separator.tsx"],
+    dependencies: ["@base-ui/react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Both orientations",
+        file: "demos/separator/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "Separator",
+        props: [
+          {
+            name: "orientation",
+            type: '"horizontal" | "vertical"',
+            default: '"horizontal"',
+            description: "Direction of the score line.",
+          },
+        ],
+      },
+    ],
+    related: ["card"],
+    keywords: ["divider", "rule", "hr"],
+    gallery: { size: "sm", order: 5 },
+  },
+  {
+    slug: "skeleton",
+    title: "Skeleton",
+    description:
+      "A debossed empty pocket awaiting content, with a slow light sheen sweeping across it.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/skeleton.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Loading row",
+        file: "demos/skeleton/hero.tsx",
+        stageMinHeight: 120,
+      },
+    ],
+    api: [
+      {
+        component: "Skeleton",
+        description:
+          "Extends the native div element; size it with width and height classes.",
+        props: [],
+      },
+    ],
+    related: ["avatar", "card"],
+    keywords: ["loading", "placeholder", "shimmer"],
+    gallery: { size: "sm", order: 6 },
+  },
+  {
+    slug: "table",
+    title: "Table",
+    description:
+      "A semantic table with engraved hairline rules, an etched header strip, and tint-first hover rows.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/table.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Channel list",
+        file: "demos/table/hero.tsx",
+        stageMinHeight: 220,
+      },
+    ],
+    api: [
+      {
+        component:
+          "Table / TableHeader / TableBody / TableFooter / TableRow / TableHead / TableCell / TableCaption",
+        description:
+          "Semantic table parts; the container scrolls horizontally when columns overflow. Numeric columns should use font-mono tabular-nums.",
+        props: [],
+        dataAttributes: [
+          {
+            attribute: "data-selected",
+            description:
+              "Set it on a TableRow to latch the row into the surface.",
+          },
+        ],
+      },
+    ],
+    related: ["card", "badge"],
+    keywords: ["data", "grid", "rows"],
+    gallery: { size: "lg", order: 2 },
+  },
+  {
+    slug: "accordion",
+    title: "Accordion",
+    description:
+      "Disclosure rows machined into one housing — the open panel recesses into the chassis with a sprung height transition.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/accordion.tsx"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/accordion/hero.tsx",
+        stageMinHeight: 280,
+      },
+    ],
+    api: [
+      {
+        component: "Accordion",
+        description:
+          "The housing. Pass an array value since multiple panels may open.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "string[] / string[] / (value) => void",
+            description: "Controlled and uncontrolled open panels.",
+          },
+          {
+            name: "multiple",
+            type: "boolean",
+            default: "false",
+            description: "Allow several panels open at once.",
+          },
+        ],
+      },
+      {
+        component: "AccordionItem / AccordionTrigger / AccordionContent",
+        description:
+          "One row: its value, the flush trigger, and the recessed panel.",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            required: true,
+            description: "Identifies the item (AccordionItem).",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowDown", "ArrowUp"],
+        description: "Moves focus between triggers.",
+      },
+      { keys: ["Enter"], description: "Toggles the focused panel." },
+      { keys: ["Space"], description: "Toggles the focused panel." },
+    ],
+    related: ["tabs", "card"],
+    keywords: ["faq", "disclosure", "collapse"],
+    gallery: { size: "md", order: 4 },
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    description:
+      "A portrait set into a machined bezel — the image sits debossed inside the ring and the fallback engraves mono initials.",
+    category: "display",
+    registryFiles: ["registry/emboss/ui/avatar.tsx"],
+    dependencies: ["@base-ui/react", "class-variance-authority"],
+    demos: [
+      {
+        id: "hero",
+        title: "Sizes and fallback",
+        file: "demos/avatar/hero.tsx",
+        stageMinHeight: 100,
+      },
+    ],
+    api: [
+      {
+        component: "Avatar / AvatarImage / AvatarFallback",
+        description:
+          "The bezel, the portrait, and the engraved initials shown while the image loads or fails.",
+        props: [
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            default: '"md"',
+            description: "Diameter of the bezel (Avatar).",
+          },
+          {
+            name: "src / alt",
+            type: "string / string",
+            description: "Image source and description (AvatarImage).",
+          },
+        ],
+      },
+    ],
+    related: ["badge", "skeleton"],
+    keywords: ["portrait", "profile", "initials"],
+    gallery: { size: "sm", order: 7 },
+  },
+  {
+    slug: "breadcrumb",
+    title: "Breadcrumb",
+    description:
+      "A trail of locations where the current page sits gently debossed and carries aria-current.",
+    category: "navigation",
+    registryFiles: ["registry/emboss/ui/breadcrumb.tsx"],
+    dependencies: ["lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/breadcrumb/hero.tsx",
+        stageMinHeight: 96,
+      },
+    ],
+    api: [
+      {
+        component:
+          "Breadcrumb / BreadcrumbList / BreadcrumbItem / BreadcrumbLink / BreadcrumbPage / BreadcrumbSeparator / BreadcrumbEllipsis",
+        description:
+          "Semantic nav, ordered list, links, the latched current page, and presentation-only separators.",
+        props: [],
+      },
+    ],
+    related: ["pagination", "tabs"],
+    keywords: ["trail", "path", "nav"],
+    gallery: { size: "md", order: 2 },
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description:
+      "Page navigation where the current page is a latched, pressed-in key with tabular numerals.",
+    category: "navigation",
+    registryFiles: ["registry/emboss/ui/pagination.tsx"],
+    dependencies: ["lucide-react"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/pagination/hero.tsx",
+        stageMinHeight: 96,
+      },
+    ],
+    api: [
+      {
+        component:
+          "Pagination / PaginationContent / PaginationLink / PaginationPrevious / PaginationNext / PaginationEllipsis",
+        description:
+          "A labelled nav of page links rendered as anchors — wire href (or compose with your router's Link via the className).",
+        props: [
+          {
+            name: "isActive",
+            type: "boolean",
+            default: "false",
+            description:
+              "Marks the current page: latched depth plus aria-current (PaginationLink).",
+          },
+        ],
+      },
+    ],
+    related: ["breadcrumb", "button"],
+    keywords: ["pages", "paging"],
+    gallery: { size: "md", order: 3 },
+  },
+  {
+    slug: "segmented-control",
+    title: "Segmented Control",
+    description:
+      "A bank of positions milled into one housing — a debossed carriage glides between segments with a sprung settle.",
+    category: "navigation",
+    registryFiles: ["registry/emboss/ui/segmented-control.tsx"],
+    dependencies: ["@base-ui/react", "motion"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default",
+        file: "demos/segmented-control/hero.tsx",
+        stageMinHeight: 96,
+      },
+    ],
+    api: [
+      {
+        component: "SegmentedControl",
+        description:
+          "Radio-group semantics: exactly one segment is always engaged. Label the group with aria-label.",
+        props: [
+          {
+            name: "value / defaultValue / onValueChange",
+            type: "string / string / (value) => void",
+            description: "Controlled and uncontrolled selection.",
+          },
+        ],
+      },
+      {
+        component: "SegmentedControlItem",
+        props: [
+          {
+            name: "value",
+            type: "string",
+            required: true,
+            description: "The position this segment represents.",
+          },
+          {
+            name: "disabled",
+            type: "boolean",
+            default: "false",
+            description: "Removes the segment from selection.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-checked",
+            description: "Present on the engaged segment.",
+          },
+        ],
+      },
+    ],
+    keyboard: [
+      {
+        keys: ["ArrowLeft", "ArrowRight"],
+        description: "Moves the carriage to the previous or next segment.",
+      },
+      { keys: ["Space"], description: "Engages the focused segment." },
+    ],
+    related: ["tabs", "radio-group"],
+    keywords: ["segments", "toggle group", "switcher"],
+    gallery: { size: "md", order: 4 },
+  },
 ];
 
 export const componentBySlug = new Map(

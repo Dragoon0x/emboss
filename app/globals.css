@@ -331,6 +331,7 @@
   --duration-press: 80ms;
 
   --animate-depth-pulse: emboss-depth-pulse 1.6s ease-in-out infinite;
+  --animate-sheen: emboss-sheen 1.8s ease-in-out infinite;
 }
 
 @keyframes emboss-depth-pulse {
@@ -340,6 +341,15 @@
   }
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes emboss-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
   }
 }
 

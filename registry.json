@@ -68,7 +68,8 @@
           "ease-float": "linear( 0, 0.0543, 0.1788, 0.3309, 0.4835, 0.6212, 0.7369, 0.8286, 0.8975, 0.9468, 0.98, 1.0009, 1.0126, 1.018, 1.0193, 1.0181, 1.0156, 1.0127, 1.0097, 1.0071, 1.0049, 1.0032, 1.0019, 1 )",
           "duration-float": "466ms",
           "duration-press": "80ms",
-          "animate-depth-pulse": "emboss-depth-pulse 1.6s ease-in-out infinite"
+          "animate-depth-pulse": "emboss-depth-pulse 1.6s ease-in-out infinite",
+          "animate-sheen": "emboss-sheen 1.8s ease-in-out infinite"
         },
         "light": {
           "light-x": "-0.45",
@@ -154,6 +155,14 @@
           },
           "50%": {
             "opacity": "0"
+          }
+        },
+        "@keyframes emboss-sheen": {
+          "0%": {
+            "transform": "translateX(-100%)"
+          },
+          "100%": {
+            "transform": "translateX(100%)"
           }
         },
         "@layer base": {
@@ -619,6 +628,169 @@
       "files": [
         {
           "path": "registry/emboss/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "An etched part-number chip in neutral, semantic, and outline tints. State is always carried by the label text, never by tint alone.",
+      "categories": ["display"],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A machined score line \u2014 a hairline groove whose catch-light follows the global light source. Horizontal or vertical, semantic by default.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A debossed empty pocket awaiting content, with a slow light sheen sweeping across it. Under reduced motion the recessed shape alone reads as a placeholder.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A semantic table with engraved hairline rules, an etched header strip, and hover rows that tint before they ever rely on depth.",
+      "categories": ["display"],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Disclosure rows machined into one housing: closed items sit flush and the open panel recesses into the chassis with a sprung height transition.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A portrait set into a machined bezel \u2014 the image sits debossed inside the ring and the fallback engraves mono initials. Three sizes.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "A trail of locations where the current page sits gently debossed \u2014 latched into the chassis \u2014 and carries aria-current for assistive tech.",
+      "categories": ["navigation"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page navigation where the current page is a latched, pressed-in key with tabular numerals; previous and next read as momentary controls.",
+      "categories": ["navigation"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "A bank of positions milled into one housing. Exactly one segment is always engaged: a debossed carriage sits latched under it and glides between positions with a sprung settle.",
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react", "motion"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json",
+        "https://emboss.dev/r/springs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/segmented-control.tsx",
           "type": "registry:ui"
         }
       ]
