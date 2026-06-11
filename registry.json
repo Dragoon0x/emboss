@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "emboss",
-  "homepage": "https://emboss-one.vercel.app",
+  "homepage": "https://embossui.vercel.app",
   "items": [
     {
       "name": "tokens",
@@ -242,8 +242,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ]
     },
     {
@@ -293,7 +293,7 @@
       "type": "registry:hook",
       "title": "useLightSource",
       "description": "Drives the global light source behind every Emboss shadow. Writes the light vector inside a requestAnimationFrame loop so an entire page re-lights without React re-renders.",
-      "registryDependencies": ["https://emboss-one.vercel.app/r/tokens.json"],
+      "registryDependencies": ["https://embossui.vercel.app/r/tokens.json"],
       "files": [
         {
           "path": "registry/emboss/hooks/use-light-source.ts",
@@ -310,8 +310,8 @@
       "categories": ["actions"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -327,8 +327,8 @@
       "description": "A machined keycap for keyboard shortcuts: a semantic kbd element with a raised, lit-from-above profile that re-lights with the global light source.",
       "categories": ["actions"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -345,8 +345,8 @@
       "categories": ["display"],
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -363,8 +363,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -381,8 +381,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -399,8 +399,8 @@
       "categories": ["navigation"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -416,8 +416,8 @@
       "description": "A multi-line recessed well with focus brightening and content-based growth in supporting browsers. Same depth grammar as the single-line input.",
       "categories": ["forms"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -434,8 +434,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -452,8 +452,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -470,8 +470,8 @@
       "categories": ["forms"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -488,8 +488,8 @@
       "categories": ["forms", "hardware"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -505,8 +505,8 @@
       "description": "A one-time-code field rendered as a row of milled cells over a single real input, so paste, autofill, and screen readers behave like a normal text field.",
       "categories": ["forms"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -523,8 +523,8 @@
       "categories": ["overlay"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -541,8 +541,8 @@
       "categories": ["overlay"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -559,8 +559,8 @@
       "categories": ["overlay"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -581,8 +581,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -599,8 +599,8 @@
       "categories": ["overlay"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -617,8 +617,8 @@
       "categories": ["overlay"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -635,8 +635,8 @@
       "categories": ["overlay"],
       "dependencies": ["lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -653,8 +653,8 @@
       "categories": ["display"],
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -671,8 +671,8 @@
       "categories": ["display"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -689,8 +689,8 @@
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -707,8 +707,8 @@
       "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -725,8 +725,8 @@
       "categories": ["display"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -743,8 +743,8 @@
       "categories": ["display"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -761,8 +761,8 @@
       "categories": ["navigation"],
       "dependencies": ["lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -779,8 +779,8 @@
       "categories": ["navigation"],
       "dependencies": ["lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -797,9 +797,9 @@
       "categories": ["navigation"],
       "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json",
-        "https://emboss-one.vercel.app/r/springs.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json",
+        "https://embossui.vercel.app/r/springs.json"
       ],
       "files": [
         {
@@ -816,8 +816,8 @@
       "categories": ["hardware"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -834,8 +834,8 @@
       "categories": ["hardware"],
       "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -852,9 +852,9 @@
       "categories": ["hardware"],
       "dependencies": ["motion"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json",
-        "https://emboss-one.vercel.app/r/springs.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json",
+        "https://embossui.vercel.app/r/springs.json"
       ],
       "files": [
         {
@@ -871,8 +871,8 @@
       "categories": ["hardware"],
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -889,8 +889,8 @@
       "categories": ["ai"],
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -907,8 +907,8 @@
       "categories": ["ai"],
       "dependencies": [],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {
@@ -925,8 +925,8 @@
       "categories": ["ai"],
       "dependencies": [],
       "registryDependencies": [
-        "https://emboss-one.vercel.app/r/tokens.json",
-        "https://emboss-one.vercel.app/r/utils.json"
+        "https://embossui.vercel.app/r/tokens.json",
+        "https://embossui.vercel.app/r/utils.json"
       ],
       "files": [
         {

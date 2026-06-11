@@ -16,7 +16,7 @@ Requires React 19 and Tailwind CSS v4.
 
 ```jsonc
 // components.json
-{ "registries": { "@emboss": "https://emboss-one.vercel.app/r/{name}.json" } }
+{ "registries": { "@emboss": "https://embossui.vercel.app/r/{name}.json" } }
 ```
 
 ```sh
@@ -26,7 +26,7 @@ npx shadcn@latest add @emboss/button @emboss/knob
 Or with zero configuration, directly by URL:
 
 ```sh
-npx shadcn@latest add https://emboss-one.vercel.app/r/button.json
+npx shadcn@latest add https://embossui.vercel.app/r/button.json
 ```
 
 The design tokens merge into your stylesheet with the first component. Theme

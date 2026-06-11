@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const registriesSnippet = `{
   "registries": {
-    "@emboss": "https://emboss-one.vercel.app/r/{name}.json"
+    "@emboss": "https://embossui.vercel.app/r/{name}.json"
   }
 }`;
 
@@ -56,7 +56,7 @@ export default function InstallationPage() {
           the first time. Components can also be added directly by URL without
           the namespace:{" "}
           <InlineCode>
-            npx shadcn@latest add https://emboss-one.vercel.app/r/button.json
+            npx shadcn@latest add https://embossui.vercel.app/r/button.json
           </InlineCode>
           .
         </P>

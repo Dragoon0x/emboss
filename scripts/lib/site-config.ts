@@ -4,4 +4,4 @@
  * here and the validator will flag anything left behind.
  */
 export const REGISTRY_BASE_URL =
-  process.env.REGISTRY_BASE_URL ?? "https://emboss-one.vercel.app";
+  process.env.REGISTRY_BASE_URL ?? "https://embossui.vercel.app";
