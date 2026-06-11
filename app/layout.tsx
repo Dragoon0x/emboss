@@ -9,11 +9,17 @@ import "./globals.css";
 const sans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument-sans",
+  // The hero is text: `optional` paints the metric-matched fallback
+  // immediately and never re-triggers LCP with a swap repaint.
+  display: "optional",
+  adjustFontFallback: true,
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
+  display: "optional",
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
