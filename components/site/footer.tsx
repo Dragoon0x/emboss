@@ -66,12 +66,20 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-edge-line">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 sm:px-6">
           <p className="tracking-label font-mono text-label text-ink-faint uppercase text-engraved">
             Emboss · Rev 1.0 · MIT
           </p>
           <p className="tracking-label font-mono text-label text-ink-faint uppercase">
-            State is depth.
+            Builder, designer &amp; maker —{" "}
+            <a
+              href="https://x.com/0xDragoonLab"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xs text-ink-muted focus-ring transition-colors hover:text-ink"
+            >
+              0xDragoon
+            </a>
           </p>
         </div>
       </div>
