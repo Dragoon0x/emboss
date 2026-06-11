@@ -1,25 +1,21 @@
-"use client";
-
 import { Button as BaseButton } from "@base-ui/react/button";
-import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
-import { usePress } from "@/registry/emboss/hooks/use-press";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap focus-ring transition-[translate,box-shadow,background-color,color] duration-(--duration-release) ease-(--ease-release) select-none disabled:pointer-events-none disabled:opacity-50 data-pressed:translate-[calc(var(--away-x)*1px)_calc(var(--away-y)*1px)] data-pressed:duration-(--duration-press) data-pressed:ease-(--ease-press) [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap focus-ring transition-[translate,box-shadow,background-color,color] duration-(--duration-release) ease-(--ease-release) select-none active:translate-[calc(var(--away-x)*1px)_calc(var(--away-y)*1px)] active:duration-(--duration-press) active:ease-(--ease-press) disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-surface-2 text-ink shadow-emboss-1 hover:shadow-emboss-2 data-pressed:shadow-flush",
+          "bg-surface-2 text-ink shadow-emboss-1 hover:shadow-emboss-2 active:shadow-flush",
         accent:
-          "bg-accent text-accent-fg shadow-emboss-1 hover:shadow-emboss-2 data-pressed:bg-accent-deep data-pressed:shadow-flush",
+          "bg-accent text-accent-fg shadow-emboss-1 hover:shadow-emboss-2 active:bg-accent-deep active:shadow-flush",
         danger:
-          "bg-danger text-danger-fg shadow-emboss-1 hover:shadow-emboss-2 data-pressed:shadow-flush",
+          "bg-danger text-danger-fg shadow-emboss-1 hover:shadow-emboss-2 active:shadow-flush",
         ghost:
-          "text-ink hover:bg-surface-1 hover:shadow-flush data-pressed:bg-well data-pressed:shadow-deboss-1",
-        link: "h-auto px-0 text-accent underline-offset-4 hover:underline",
+          "text-ink hover:bg-surface-1 hover:shadow-flush active:bg-well active:shadow-deboss-1",
+        link: "h-auto px-0 text-accent underline-offset-4 hover:underline active:translate-none",
       },
       size: {
         sm: "h-(--control-sm) px-3",
@@ -42,21 +38,23 @@ export type ButtonProps = React.ComponentProps<typeof BaseButton> &
 
 /**
  * A momentary push button. Rests embossed, lifts on hover, and physically
- * depresses to flush while held — then springs back with a machined
- * overshoot on release. Use `render` to compose it onto another element.
+ * depresses to flush while held — pointer or Space alike — then springs
+ * back with a machined overshoot. Server-safe: the press physics are pure
+ * CSS. For links styled as buttons, put `buttonVariants` classes on the
+ * anchor so it keeps link semantics.
  *
  * @example
  * <Button variant="accent" size="lg">Engage</Button>
  * @example
- * <Button render={<a href="/docs" />}>Docs</Button>
+ * // A link dressed as a button keeps link semantics:
+ * <a href="/docs" className={buttonVariants({ variant: "accent" })}>Docs</a>
  */
 function Button({ className, variant, size, ...props }: ButtonProps) {
-  const { pressProps } = usePress({ disabled: props.disabled ?? false });
   return (
     <BaseButton
       data-slot="button"
       className={cn(buttonVariants({ variant, size }), className)}
-      {...mergeProps(pressProps, props)}
+      {...props}
     />
   );
 }

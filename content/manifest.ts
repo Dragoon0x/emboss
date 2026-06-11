@@ -148,7 +148,7 @@ export const components: ComponentEntry[] = [
             name: "render",
             type: "ReactElement | (props, state) => ReactElement",
             description:
-              "Replaces the rendered element while keeping behavior, depth, and accessibility wiring.",
+              "Swaps the rendered element while keeping button behavior — the element must stay a real button. For links styled as buttons, put buttonVariants classes on the anchor instead.",
           },
           {
             name: "disabled",
@@ -157,13 +157,7 @@ export const components: ComponentEntry[] = [
             description: "Disables interaction and dims the control.",
           },
         ],
-        dataAttributes: [
-          {
-            attribute: "data-pressed",
-            description:
-              "Present while the button is physically held down by pointer or keyboard.",
-          },
-        ],
+        dataAttributes: [],
       },
     ],
     keyboard: [

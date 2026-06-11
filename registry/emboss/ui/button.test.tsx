@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoViolations } from "@/tests/a11y";
-import { Button } from "./button";
+import { Button, buttonVariants } from "./button";
 
 describe("Button", () => {
   it("renders an accessible button", async () => {
@@ -37,42 +37,29 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("tracks physical press state through data-pressed", () => {
+  it("renders as a real button element for native press behavior", () => {
     render(<Button>Press</Button>);
     const button = screen.getByRole("button", { name: "Press" });
-
-    expect(button).not.toHaveAttribute("data-pressed");
-    fireEvent.pointerDown(button, { button: 0 });
-    expect(button).toHaveAttribute("data-pressed");
-    fireEvent.pointerUp(button, { button: 0 });
-    expect(button).not.toHaveAttribute("data-pressed");
+    expect(button.tagName).toBe("BUTTON");
+    expect(button).toHaveAttribute("type", "button");
   });
 
-  it("releases the press when the pointer is cancelled", () => {
-    render(<Button>Press</Button>);
-    const button = screen.getByRole("button", { name: "Press" });
-
-    fireEvent.pointerDown(button, { button: 0 });
-    expect(button).toHaveAttribute("data-pressed");
-    fireEvent.pointerCancel(window);
-    expect(button).not.toHaveAttribute("data-pressed");
+  it("dresses a link in button clothes via buttonVariants", () => {
+    render(
+      <a href="/docs" className={buttonVariants({ variant: "accent" })}>
+        Docs
+      </a>,
+    );
+    expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute(
+      "href",
+      "/docs",
+    );
   });
 
-  it("holds the press during Space and releases on key up", () => {
-    render(<Button>Hold</Button>);
-    const button = screen.getByRole("button", { name: "Hold" });
-
-    button.focus();
-    fireEvent.keyDown(button, { key: " " });
-    expect(button).toHaveAttribute("data-pressed");
-    fireEvent.keyUp(button, { key: " " });
-    expect(button).not.toHaveAttribute("data-pressed");
-  });
-
-  it("composes onto another element via render", () => {
-    render(<Button render={<a href="/docs">Docs</a>} />);
-    const link = screen.getByRole("link", { name: "Docs" });
-    expect(link).toHaveAttribute("href", "/docs");
-    expect(link).toHaveAttribute("data-slot", "button");
+  it("swaps the rendered element while keeping button semantics", () => {
+    render(<Button render={<button type="submit" />}>Save</Button>);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toHaveAttribute("type", "submit");
+    expect(button).toHaveAttribute("data-slot", "button");
   });
 });

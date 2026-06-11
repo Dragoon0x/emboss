@@ -20,7 +20,7 @@ export function SiteHeader() {
             Docs
           </Link>
           <Link
-            href="/docs/components/button"
+            href="/#gallery"
             className="rounded-sm px-3 py-1.5 text-sm font-medium text-ink-muted focus-ring transition-colors hover:text-ink"
           >
             Components

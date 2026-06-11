@@ -301,13 +301,12 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A momentary push button that rests embossed, lifts on hover, depresses to flush while held, and springs back with a machined overshoot. Supports composition onto any element via the render prop.",
+      "description": "A momentary push button that rests embossed, depresses to flush while held, and springs back with a machined overshoot. Server-safe \u2014 the press physics are pure CSS; links can wear buttonVariants.",
       "categories": ["actions"],
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
-        "https://emboss.dev/r/utils.json",
-        "https://emboss.dev/r/use-press.json"
+        "https://emboss.dev/r/utils.json"
       ],
       "files": [
         {

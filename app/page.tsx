@@ -1,94 +1,74 @@
-import { LightPad } from "@/components/site/light/light-pad";
-import { SchemeToggle } from "@/components/site/scheme-toggle";
-import { Button } from "@/registry/emboss/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/registry/emboss/ui/card";
-import { Input } from "@/registry/emboss/ui/input";
-import { Kbd } from "@/registry/emboss/ui/kbd";
-import { Switch } from "@/registry/emboss/ui/switch";
+import Link from "next/link";
+import { CopyButton } from "@/components/docs/copy-button";
+import { Keycap } from "@/components/site/keycap";
+import { Customizer } from "@/components/site/sections/customizer";
+import { Faq } from "@/components/site/sections/faq";
+import { Gallery } from "@/components/site/sections/gallery";
+import { GrammarStrip } from "@/components/site/sections/grammar";
+import { InstallSection } from "@/components/site/sections/install";
+import { LightPlayground } from "@/components/site/sections/light-playground";
+import { components } from "@/content/manifest";
+import { buttonVariants } from "@/registry/emboss/ui/button";
 
-const swatches = [
-  { label: "embossed", className: "bg-surface-2 shadow-emboss-1" },
-  { label: "flush", className: "bg-surface-1 shadow-flush" },
-  { label: "debossed", className: "bg-well shadow-deboss-1" },
-  { label: "floating", className: "bg-surface-3 shadow-float-1" },
-] as const;
+const INSTALL_COMMAND = "npx shadcn@latest add @emboss/button";
 
-export default function Home() {
+function Hero() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center gap-14 px-8 py-16">
-      <header className="flex flex-col items-center gap-3 text-center">
+    <section
+      aria-labelledby="hero-heading"
+      className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:pt-24"
+    >
+      <div className="flex flex-col items-start gap-5">
         <p className="tracking-label font-mono text-label text-ink-muted uppercase text-engraved">
           A tactile React component library
         </p>
-        <h1 className="text-5xl font-semibold tracking-tight text-ink">
+        <h1
+          id="hero-heading"
+          className="text-5xl font-semibold tracking-tight text-balance text-ink sm:text-6xl"
+        >
           State is depth.
         </h1>
-        <p className="max-w-md text-ink-muted">
-          Pressed things depress. Active things rise. Every shadow on this page
-          is cast by one movable light.
+        <p className="max-w-lg text-lg text-pretty text-ink-muted">
+          Pressed things depress. Active things rise. Inputs are recessed wells
+          — and every shadow on this page is cast by one movable light.{" "}
+          {components.length} components, machined for the web, installed
+          straight into your codebase.
         </p>
-      </header>
-
-      <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-        {swatches.map((swatch) => (
-          <figure
-            key={swatch.label}
-            className="flex flex-col items-center gap-3"
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="#gallery"
+            className={buttonVariants({ size: "lg", variant: "accent" })}
           >
-            <div
-              className={`size-24 rounded-md transition-shadow ${swatch.className}`}
-            />
-            <figcaption className="tracking-label font-mono text-label text-ink-faint uppercase">
-              {swatch.label}
-            </figcaption>
-          </figure>
-        ))}
+            Browse components
+          </a>
+          <Link href="/docs" className={buttonVariants({ size: "lg" })}>
+            Read the docs
+          </Link>
+        </div>
+        <div className="flex items-center gap-1 rounded-md bg-well py-1.5 ps-4 pe-1.5 shadow-deboss-1">
+          <code className="overflow-x-auto font-mono text-sm whitespace-nowrap text-ink-muted">
+            {INSTALL_COMMAND}
+          </code>
+          <CopyButton text={INSTALL_COMMAND} label="Copy install command" />
+        </div>
       </div>
-
-      <Card className="w-full max-w-xl">
-        <CardHeader>
-          <CardTitle>The bench</CardTitle>
-          <CardDescription>
-            The first five components, machined and live. Press something.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <Button>Default</Button>
-            <Button variant="accent">Accent</Button>
-            <Button variant="danger">Danger</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="link">Link</Button>
-          </div>
-          <div className="flex flex-wrap items-center gap-6">
-            <Input
-              aria-label="Serial number"
-              placeholder="Serial number"
-              className="max-w-48"
-            />
-            <Switch aria-label="Power" defaultChecked />
-            <p className="text-sm text-ink-muted">
-              Search with <Kbd>⌘</Kbd> <Kbd>K</Kbd>
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      <div className="flex items-center gap-8">
-        <figure className="flex flex-col items-center gap-3">
-          <LightPad />
-          <figcaption className="tracking-label font-mono text-label text-ink-faint uppercase">
-            drag the light
-          </figcaption>
-        </figure>
-        <SchemeToggle />
+      <div className="flex justify-center lg:justify-end lg:pe-10">
+        <Keycap />
       </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <main id="main" className="flex flex-col">
+      <Hero />
+      <GrammarStrip />
+      <LightPlayground />
+      <Gallery />
+      <Customizer />
+      <InstallSection />
+      <Faq />
     </main>
   );
 }

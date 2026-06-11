@@ -1,5 +1,9 @@
-import { Button } from "@/registry/emboss/ui/button";
+import { buttonVariants } from "@/registry/emboss/ui/button";
 
 export default function ButtonAsLink() {
-  return <Button render={<a href="/docs">Read the docs</a>} />;
+  return (
+    <a href="/docs" className={buttonVariants({ variant: "accent" })}>
+      Read the docs
+    </a>
+  );
 }
