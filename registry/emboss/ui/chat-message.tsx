@@ -28,31 +28,31 @@ const chatMessageVariants = cva(
   "flex max-w-[85%] flex-col gap-1 rounded-lg px-4 py-2.5 text-sm leading-relaxed",
   {
     variants: {
-      role: {
+      from: {
         /** A plate you placed onto the surface. */
         user: "self-end bg-surface-2 text-ink shadow-emboss-1",
         /** The machine's engraved output, milled into the surface. */
         assistant: "self-start bg-well text-ink shadow-deboss-1",
         /** Quiet system annotations, flush with the page. */
         system:
-          "max-w-full justify-center self-center bg-surface-1 font-mono text-label tracking-label text-ink-faint uppercase shadow-flush",
+          "tracking-label max-w-full justify-center self-center bg-surface-1 font-mono text-label text-ink-faint uppercase shadow-flush",
       },
     },
     defaultVariants: {
-      role: "assistant",
+      from: "assistant",
     },
   },
 );
 
-export type ChatMessageProps = Omit<React.ComponentProps<"div">, "role"> &
+export type ChatMessageProps = React.ComponentProps<"div"> &
   VariantProps<typeof chatMessageVariants>;
 
-function ChatMessage({ className, role, ...props }: ChatMessageProps) {
+function ChatMessage({ className, from, ...props }: ChatMessageProps) {
   return (
     <div
       data-slot="chat-message"
-      data-role={role ?? "assistant"}
-      className={cn(chatMessageVariants({ role }), className)}
+      data-from={from ?? "assistant"}
+      className={cn(chatMessageVariants({ from }), className)}
       {...props}
     />
   );

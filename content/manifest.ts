@@ -1807,6 +1807,130 @@ export const components: ComponentEntry[] = [
     keywords: ["level", "vu", "gauge"],
     gallery: { size: "md", order: 3 },
   },
+  {
+    slug: "chat-message",
+    title: "Chat Message",
+    description:
+      "A conversation surface with physical turn-taking — user messages are placed onto the surface, assistant messages are milled into it.",
+    category: "ai",
+    registryFiles: ["registry/emboss/ui/chat-message.tsx"],
+    dependencies: ["class-variance-authority"],
+    demos: [
+      {
+        id: "hero",
+        title: "A streaming exchange",
+        file: "demos/chat-message/hero.tsx",
+        stageMinHeight: 280,
+      },
+    ],
+    api: [
+      {
+        component: "ChatLog",
+        description:
+          "The conversation container: role=log makes appended messages announce politely. Label it with aria-label.",
+        props: [],
+      },
+      {
+        component: "ChatMessage",
+        props: [
+          {
+            name: "from",
+            type: '"user" | "assistant" | "system"',
+            default: '"assistant"',
+            description:
+              "Who is speaking; sets alignment and depth (placed plate, milled output, or flush annotation).",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-from",
+            description: "Reflects the speaker for styling.",
+          },
+        ],
+      },
+    ],
+    related: ["thinking-indicator", "streaming-text"],
+    keywords: ["conversation", "assistant", "bubble"],
+    gallery: { size: "lg", order: 1 },
+  },
+  {
+    slug: "thinking-indicator",
+    title: "Thinking Indicator",
+    description:
+      "Three pockets breathe between recessed and flush while the assistant works — a status region with visible text.",
+    category: "ai",
+    registryFiles: ["registry/emboss/ui/thinking-indicator.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Default and labelled",
+        file: "demos/thinking-indicator/hero.tsx",
+        stageMinHeight: 140,
+      },
+    ],
+    api: [
+      {
+        component: "ThinkingIndicator",
+        props: [
+          {
+            name: "label",
+            type: "string",
+            default: '"Thinking…"',
+            description:
+              "Visible status text, also announced to screen readers.",
+          },
+        ],
+      },
+    ],
+    related: ["streaming-text", "chat-message"],
+    keywords: ["loading", "working", "status"],
+    gallery: { size: "sm", order: 2 },
+  },
+  {
+    slug: "streaming-text",
+    title: "Streaming Text",
+    description:
+      "Token-streaming text whose tail fades as if still being machined, with a blinking caret slab and aria-busy semantics.",
+    category: "ai",
+    registryFiles: ["registry/emboss/ui/streaming-text.tsx"],
+    demos: [
+      {
+        id: "hero",
+        title: "Replayable stream",
+        file: "demos/streaming-text/hero.tsx",
+        stageMinHeight: 200,
+      },
+    ],
+    api: [
+      {
+        component: "StreamingText",
+        props: [
+          {
+            name: "text",
+            type: "string",
+            required: true,
+            description: "The text received so far.",
+          },
+          {
+            name: "isStreaming",
+            type: "boolean",
+            default: "false",
+            description:
+              "While true: the tail fades, the caret blinks, and aria-busy is set.",
+          },
+        ],
+        dataAttributes: [
+          {
+            attribute: "data-streaming",
+            description: "Present while text is still arriving.",
+          },
+        ],
+      },
+    ],
+    related: ["chat-message", "thinking-indicator"],
+    keywords: ["tokens", "typewriter", "llm"],
+    gallery: { size: "md", order: 3 },
+  },
 ];
 
 export const componentBySlug = new Map(

@@ -246,10 +246,7 @@
       "type": "registry:lib",
       "title": "Utils",
       "description": "The cn class-name utility combining clsx with tailwind-merge so consumer classes always win over component defaults.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
+      "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
           "path": "lib/utils.ts",
@@ -262,7 +259,7 @@
       "name": "springs",
       "type": "registry:lib",
       "title": "Springs",
-      "description": "Named spring presets — press, release, settle, float, and detent — shared by every animated Emboss component so motion stays physically consistent.",
+      "description": "Named spring presets \u2014 press, release, settle, float, and detent \u2014 shared by every animated Emboss component so motion stays physically consistent.",
       "dependencies": [],
       "files": [
         {
@@ -291,9 +288,7 @@
       "type": "registry:hook",
       "title": "useLightSource",
       "description": "Drives the global light source behind every Emboss shadow. Writes the light vector inside a requestAnimationFrame loop so an entire page re-lights without React re-renders.",
-      "registryDependencies": [
-        "https://emboss.dev/r/tokens.json"
-      ],
+      "registryDependencies": ["https://emboss.dev/r/tokens.json"],
       "files": [
         {
           "path": "registry/emboss/hooks/use-light-source.ts",
@@ -307,13 +302,8 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A momentary push button that rests embossed, lifts on hover, depresses to flush while held, and springs back with a machined overshoot. Supports composition onto any element via the render prop.",
-      "categories": [
-        "actions"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "categories": ["actions"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json",
@@ -331,9 +321,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "A machined keycap for keyboard shortcuts: a semantic kbd element with a raised, lit-from-above profile that re-lights with the global light source.",
-      "categories": [
-        "actions"
-      ],
+      "categories": ["actions"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -350,12 +338,8 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "A surface for grouped content with three seatings: raised off the page, flush with it, or recessed into a well for stats and readouts. Composed of header, title, description, content, and footer parts.",
-      "categories": [
-        "display"
-      ],
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "categories": ["display"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -372,13 +356,8 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "A recessed text well. Focus brightens the floor of the well and powers the focus ring; invalid state deepens the recess and inks the text in danger. Composes with Base UI Field for form wiring.",
-      "categories": [
-        "forms"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -395,12 +374,8 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "A console slide switch with a sprung thumb that travels a milled channel, plus engraved I/O glyphs so state never relies on color and position alone. Controlled and uncontrolled, keyboard operable, form-ready.",
-      "categories": [
-        "forms"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -417,12 +392,8 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Layered panels switched by a recessed rail of triggers. The active tab rises out of the rail like a key sitting proud in a milled slot; full arrow-key navigation comes from the underlying primitive.",
-      "categories": [
-        "navigation"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -439,9 +410,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line recessed well with focus brightening and content-based growth in supporting browsers. Same depth grammar as the single-line input.",
-      "categories": [
-        "forms"
-      ],
+      "categories": ["forms"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -458,13 +427,8 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A small machined well that fills and rises when checked, with check and indeterminate glyphs so state reads through color, shape, and depth together. Controlled, uncontrolled, and form-ready.",
-      "categories": [
-        "forms"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -481,12 +445,8 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "Recessed circular wells where the selected option seats an embossed accent pin. Arrow keys rove between options; selection follows the roving focus.",
-      "categories": [
-        "forms"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -503,13 +463,8 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "A picker with an embossed trigger and a floating option list; the highlighted option momentarily presses into the surface as you traverse. Full listbox keyboard behavior from the underlying primitive.",
-      "categories": [
-        "forms"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["forms"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -526,13 +481,8 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "A fader with a milled channel, an embossed accent fill, and a thumb that lifts to a higher elevation while dragged. Keyboard steps, Home/End, and vertical orientation included.",
-      "categories": [
-        "forms",
-        "hardware"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["forms", "hardware"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -549,9 +499,7 @@
       "type": "registry:ui",
       "title": "Input OTP",
       "description": "A one-time-code field rendered as a row of milled cells over a single real input, so paste, autofill, and screen readers behave like a normal text field.",
-      "categories": [
-        "forms"
-      ],
+      "categories": ["forms"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -568,12 +516,8 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "A floating micro-plate that labels a control on hover or focus. Ink-inverse surface, mono shortcut hints, and a pure-CSS rise along the light vector.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -590,12 +534,8 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "A floating panel anchored to its trigger, with title and description wired for assistive tech. Rises to float elevation with the spring-matched ease.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -612,13 +552,8 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A modal plate at the highest float elevation. Opening physically recesses the page behind a darkened backdrop; focus is trapped and returned on close.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -635,9 +570,7 @@
       "type": "registry:ui",
       "title": "Sheet",
       "description": "An edge-anchored tray that slides in from any side and hovers above the page with a live penumbra. Built on the dialog primitive with full focus management.",
-      "categories": [
-        "overlay"
-      ],
+      "categories": ["overlay"],
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -659,13 +592,8 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "A floating menu of actions with submenus, checkbox and radio items. The highlighted row presses momentarily into the surface; destructive items carry danger ink.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -682,13 +610,8 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "Floating notification plates with an imperative handle: call toast.add from anywhere and the mounted Toaster renders it. Timers, swipe, and live-region announcements included.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -705,12 +628,8 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "A filtering command list with combobox semantics: focus stays in the input while a virtual highlight walks the visible options. Groups hide themselves when empty.",
-      "categories": [
-        "overlay"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "categories": ["overlay"],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -727,12 +646,8 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "An etched part-number chip in neutral, semantic, and outline tints. State is always carried by the label text, never by tint alone.",
-      "categories": [
-        "display"
-      ],
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "categories": ["display"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -748,13 +663,9 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A machined score line — a hairline groove whose catch-light follows the global light source. Horizontal or vertical, semantic by default.",
-      "categories": [
-        "display"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "description": "A machined score line \u2014 a hairline groove whose catch-light follows the global light source. Horizontal or vertical, semantic by default.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -771,9 +682,7 @@
       "type": "registry:ui",
       "title": "Skeleton",
       "description": "A debossed empty pocket awaiting content, with a slow light sheen sweeping across it. Under reduced motion the recessed shape alone reads as a placeholder.",
-      "categories": [
-        "display"
-      ],
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
@@ -791,9 +700,7 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "A semantic table with engraved hairline rules, an etched header strip, and hover rows that tint before they ever rely on depth.",
-      "categories": [
-        "display"
-      ],
+      "categories": ["display"],
       "dependencies": [],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
@@ -811,13 +718,8 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "Disclosure rows machined into one housing: closed items sit flush and the open panel recesses into the chassis with a sprung height transition.",
-      "categories": [
-        "display"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -833,14 +735,9 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A portrait set into a machined bezel — the image sits debossed inside the ring and the fallback engraves mono initials. Three sizes.",
-      "categories": [
-        "display"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
+      "description": "A portrait set into a machined bezel \u2014 the image sits debossed inside the ring and the fallback engraves mono initials. Three sizes.",
+      "categories": ["display"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -856,13 +753,9 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "A trail of locations where the current page sits gently debossed — latched into the chassis — and carries aria-current for assistive tech.",
-      "categories": [
-        "navigation"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "description": "A trail of locations where the current page sits gently debossed \u2014 latched into the chassis \u2014 and carries aria-current for assistive tech.",
+      "categories": ["navigation"],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -879,12 +772,8 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Page navigation where the current page is a latched, pressed-in key with tabular numerals; previous and next read as momentary controls.",
-      "categories": [
-        "navigation"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "categories": ["navigation"],
+      "dependencies": ["lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -901,13 +790,8 @@
       "type": "registry:ui",
       "title": "Segmented Control",
       "description": "A bank of positions milled into one housing. Exactly one segment is always engaged: a debossed carriage sits latched under it and glides between positions with a sprung settle.",
-      "categories": [
-        "navigation"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ],
+      "categories": ["navigation"],
+      "dependencies": ["@base-ui/react", "motion"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json",
@@ -925,12 +809,8 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "A milled channel filling with accent. Indeterminate state runs a sweep along the channel instead of pretending to know the total.",
-      "categories": [
-        "hardware"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["hardware"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -947,13 +827,8 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "A machined number input: a mono readout milled into the chassis flanked by keycap buttons that auto-repeat when held, with a drag-to-scrub readout.",
-      "categories": [
-        "hardware"
-      ],
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
+      "categories": ["hardware"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -970,12 +845,8 @@
       "type": "registry:ui",
       "title": "Knob",
       "description": "A rotary control machined into a recess. Drag vertically to turn it, pro-audio style, or drive it entirely from the keyboard with fine and coarse steps; the cap settles with a sprung detent.",
-      "categories": [
-        "hardware"
-      ],
-      "dependencies": [
-        "motion"
-      ],
+      "categories": ["hardware"],
+      "dependencies": ["motion"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json",
@@ -993,12 +864,8 @@
       "type": "registry:ui",
       "title": "Meter",
       "description": "A level meter milled into the chassis: safe, warning, and danger zones are painted into the channel and a shutter covers what the value has not reached.",
-      "categories": [
-        "hardware"
-      ],
-      "dependencies": [
-        "@base-ui/react"
-      ],
+      "categories": ["hardware"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "https://emboss.dev/r/tokens.json",
         "https://emboss.dev/r/utils.json"
@@ -1006,6 +873,60 @@
       "files": [
         {
           "path": "registry/emboss/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:ui",
+      "title": "Chat Message",
+      "description": "A conversation surface with physical turn-taking: user messages are plates placed onto the surface, assistant messages are milled into it, and the log is a polite live region.",
+      "categories": ["ai"],
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/chat-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking-indicator",
+      "type": "registry:ui",
+      "title": "Thinking Indicator",
+      "description": "A working state machined into the surface: three pockets breathe between recessed and flush while the assistant thinks, announced through a status region with visible text.",
+      "categories": ["ai"],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/thinking-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:ui",
+      "title": "Streaming Text",
+      "description": "Token-streaming text whose tail fades as if still being machined, with a blinking caret slab and aria-busy semantics \u2014 no per-character animation, no layout thrash.",
+      "categories": ["ai"],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://emboss.dev/r/tokens.json",
+        "https://emboss.dev/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/emboss/ui/streaming-text.tsx",
           "type": "registry:ui"
         }
       ]

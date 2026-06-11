@@ -50,4 +50,7 @@ export const demoComponents: Record<string, ComponentType> = {
   "knob/hero": dynamic(() => import("./knob/hero")),
   "knob/channel-strip": dynamic(() => import("./knob/channel-strip")),
   "meter/hero": dynamic(() => import("./meter/hero")),
+  "chat-message/hero": dynamic(() => import("./chat-message/hero")),
+  "thinking-indicator/hero": dynamic(() => import("./thinking-indicator/hero")),
+  "streaming-text/hero": dynamic(() => import("./streaming-text/hero")),
 };
